@@ -919,9 +919,9 @@
   cursor: pointer;
 }
     
-/* =================================
-   LETTERBOXD TASARIMIM BURDA
-================================= */
+/* =================================================
+   LETTERBOXD YENİ ÖZEL TASARIM (Siyah & Açık Yeşil)
+================================================= */
 
 .letterboxd-app,
 .letterboxd-app * {
@@ -946,6 +946,13 @@
   transform: translateY(100%);
   visibility: hidden;
   transition: transform .3s ease, visibility .3s ease;
+  scrollbar-width: thin;
+  scrollbar-color: #333 #000;
+}
+
+.letterboxd-app.open {
+  transform: translateY(0);
+  visibility: visible;
 }
 
 .lb-header {
@@ -962,7 +969,6 @@
   top: 0;
   z-index: 5;
 }
-
 
 .lb-logo-container {
   display: flex;
@@ -987,11 +993,315 @@
   letter-spacing: -0.5px;
 }
 
+.lb-header button {
+  border: none;
+  background: transparent;
+  color: #eee;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.lb-content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0 0 35px;
+  overflow-x: hidden;
+}
+
+/* PROFİL KAPAK FOTOĞRAFI */
+.lb-cover {
+  width: 100%;
+  height: 155px;
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid #222;
+}
+
+/* PROFİL BAŞLIĞI */
+.lb-profile-heading {
+  text-align: center;
+  padding: 0 16px 19px;
+  position: relative;
+}
+
+.lb-avatar {
+  width: 94px;
+  height: 94px;
+  margin: -47px auto 10px;
+  border-radius: 50%;
+  border: 4px solid #000000;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, serif;
+  font-size: 40px;
+  box-shadow: 0 2px 12px #000a;
+}
+
+.lb-profile-heading h1 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 600;
+  margin: 5px 0 7px;
+  color: #fff;
+}
+
+.lb-profile-heading p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #aaa;
+  margin: 0;
+}
+
+/* PROFİL SEKME ÇUBUĞU */
+.lb-tabs {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 4px;
+  padding: 15px 7px;
+  border-top: 1px solid #222;
+  border-bottom: 1px solid #222;
+  overflow: hidden;
+}
+
+.lb-tabs span {
+  color: #888;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: .4px;
+  white-space: nowrap;
+  padding: 7px 3px;
+}
+
+.lb-tabs span.selected {
+  color: #00e054;
+  border-bottom: 2px solid #00e054;
+}
+
+/* FİLM BÖLÜMLERİ */
+.lb-section-title {
+  color: #ccc;
+  font-size: 12px;
+  letter-spacing: 1.7px;
+  font-weight: 700;
+  margin: 24px 15px 13px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #222;
+}
+
+/* POSTER IZGARASI */
+.lb-poster-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  padding: 0 13px;
+  width: 100%;
+}
+
+.lb-poster {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 4px;
+  border: 1px solid #333;
+  background: #111;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4px;
+  font-family: Georgia, serif;
+  font-size: 9px;
+  letter-spacing: .4px;
+  box-shadow: 0 3px 9px #000;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.lb-poster:active {
+  transform: scale(.97);
+}
+
+/* TAKİP EDİLEN TEK KİŞİ */
+.lb-following-card {
+  margin: 30px 14px 5px;
+  padding: 16px;
+  background: #111;
+  border-top: 1px solid #222;
+  border-bottom: 1px solid #222;
+}
+
+.lb-following-card > span {
+  display: block;
+  color: #00e054;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  margin-bottom: 13px;
+}
+
+.lb-following-card button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lb-small-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #222;
+  font-family: Georgia, serif;
+  font-size: 21px;
+}
+
+.lb-following-card button strong,
+.lb-following-card button small {
+  display: block;
+}
+
+.lb-following-card button strong {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.lb-following-card button small {
+  font-size: 10px;
+  color: #888;
+}
+
+/* FİLM İNCELEME EKRANI */
+.lb-back-button {
+  display: block;
+  margin: 18px 15px;
+  padding: 9px 12px;
+  background: #111;
+  color: #00e054;
+  border: 1px solid #333;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: .7px;
+  cursor: pointer;
+}
+
+.lb-review-content {
+  display: flex;
+  gap: 17px;
+  align-items: flex-start;
+  padding: 10px 16px 22px;
+}
+
+.lb-review-poster {
+  width: 112px;
+  min-width: 112px;
+  aspect-ratio: 2 / 3;
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 5px;
+  font-family: Georgia, serif;
+  font-size: 11px;
+}
+
+.lb-review-info {
+  min-width: 0;
+  padding-top: 5px;
+}
+
+.lb-review-info h1 {
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  line-height: 1.25;
+  margin: 0 0 7px;
+}
+
+.lb-review-info p {
+  color: #aaa;
+  font-size: 11px;
+  margin: 5px 0 10px;
+}
+
 .lb-stars {
   color: #00e054;
   font-size: 18px;
   letter-spacing: 2px;
   white-space: nowrap;
+}
+
+.lb-review-text {
+  margin: 0 16px;
+  padding: 17px;
+  background: #111;
+  border-left: 3px solid #00e054;
+  border-radius: 3px;
+}
+
+.lb-review-text span {
+  color: #00e054;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+}
+
+.lb-review-text p {
+  color: #eee;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.lb-patron-badge {
+  background-color: #00e054;
+  color: #000;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 360px) {
+  .lb-poster-grid {
+    gap: 6px;
+    padding: 0 10px;
+  }
+  .lb-tabs span {
+    font-size: 9px;
+  }
+  .lb-review-poster {
+    width: 98px;
+    min-width: 98px;
+  }
 }
 .notes-app {
   position: absolute;
