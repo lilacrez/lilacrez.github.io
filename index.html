@@ -2743,39 +2743,46 @@ const lbFilmsData = {
   'od-recent-3': { title: 'Paprika', year: '2006', stars: '★★★★☆', date: 'Watched on 22 Jan 2027', comment: 'zihnine yapılan bir saldırı sonucunda mı öldü yoksa kendi kendi rüyaları yüzünden mi, diye soruyorlar. o da neredeyse ölüyor ve ilk tepkisi şu oluyor: eğer rüyada olup olmadığını anlayamıyorsan hareket etmeyi bırak. bu benim için fazla ironik. çünkü hayatımı danstan ayırt edebilmem imkansız, dolayısıyla hareket asla bitmeyecek', poster: 'paprikaletter.jpg' },
   'od-recent-4': { title: 'Aftersun', year: '2022', stars: '★★★★★', date: 'Watched on 25 Jan 2027', comment: 'umarım sophie, callumun bulamadığı huzuru bulmuştur', poster: 'aftersunlette.jpg' }
 };
-// Letterboxd uygulamasını açma
+//
 window.openLetterboxd = function() {
   document.querySelectorAll(".app-window").forEach(app => {
     app.classList.remove("open");
     app.classList.remove("active");
   });
   
-  // Sohbet veya büyük görselleri kapat
+  //
   const chatView = document.getElementById("waChatView");
   if (chatView) chatView.classList.remove("active");
 
   const lbApp = document.getElementById("letterboxdApp");
   if (lbApp) {
     lbApp.classList.add("open");
-    // Varsayılan olarak ic4rus profilini göster, detay ekranını gizle
+    //
     showProfile('ic4rus');
   }
 };
 
-// Letterboxd uygulamasını kapatma
+//
 window.closeLetterboxd = function() {
   const lbApp = document.getElementById("letterboxdApp");
   if (lbApp) lbApp.classList.remove("open");
 };
 
-// Profil değiştirme (ic4rus <-> od3tte)
+// Profil (ic4rus <-> od3tte)
+    let activeProfile = 'ic4rus';
+// Hangi profilde olduğumuzu takip etmek için global değişken
+let activeProfile = 'ic4rus';
+
+//
 window.showProfile = function(profileName) {
   const profileIc4rus = document.getElementById("profileIc4rus");
   const profileOd3tte = document.getElementById("profileOd3tte");
   const filmView = document.getElementById("lbFilmView");
 
-  // Önce film detay görünümünü kapat
   if (filmView) filmView.style.display = "none";
+
+  //
+  activeProfile = profileName;
 
   if (profileName === 'ic4rus') {
     if (profileIc4rus) profileIc4rus.style.display = "block";
@@ -2785,17 +2792,15 @@ window.showProfile = function(profileName) {
     if (profileOd3tte) profileOd3tte.style.display = "block";
   }
   
-  // İçerik kaydırma çubuğunu en üste al
   const lbContent = document.querySelector('.lb-content');
   if (lbContent) lbContent.scrollTop = 0;
 };
 
-// Filme tıklandığında detay / inceleme ekranını açma
+//
 window.openFilm = function(filmKey) {
   const filmData = lbFilmsData[filmKey];
   if (!filmData) return;
 
-  //
   const profileIc4rus = document.getElementById("profileIc4rus");
   const profileOd3tte = document.getElementById("profileOd3tte");
   const filmView = document.getElementById("lbFilmView");
@@ -2804,7 +2809,6 @@ window.openFilm = function(filmKey) {
   if (profileOd3tte) profileOd3tte.style.display = "none";
   if (filmView) filmView.style.display = "block";
 
-  //
   document.getElementById("lbFilmTitle").innerText = filmData.title;
   document.getElementById("lbFilmYear").innerText = filmData.year;
   document.getElementById("lbFilmStars").innerText = filmData.stars;
@@ -2814,27 +2818,21 @@ window.openFilm = function(filmKey) {
   //
   const reviewPoster = document.getElementById("lbReviewPoster");
   if (reviewPoster) {
-    reviewPoster.innerText = "";
+    reviewPoster.innerText = ""; 
     const imgFile = filmData.poster || filmData.image || ''; 
     reviewPoster.style.cssText = `background: url('${imgFile}') center/cover no-repeat !important;`;
   }
 
-  //
   const lbContent = document.querySelector('.lb-content');
   if (lbContent) lbContent.scrollTop = 0;
 };
 
-//
+// Geri dön tuşu
 window.backToProfile = function() {
   const filmView = document.getElementById("lbFilmView");
   if (filmView) filmView.style.display = "none";
 
-  //
-  const profileIc4rus = document.getElementById("profileIc4rus");
-  const profileOd3tte = document.getElementById("profileOd3tte");
-  
-  // Varsayılan olarak ic4rus'u göster (veya aktif olanı)
-  if (profileIc4rus) profileIc4rus.style.display = "block";
+  showProfile(activeProfile);
   
   const lbContent = document.querySelector('.lb-content');
   if (lbContent) lbContent.scrollTop = 0;
