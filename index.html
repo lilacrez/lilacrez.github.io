@@ -2515,12 +2515,19 @@ console.log("appScreen visibility:", getComputedStyle(document.querySelector(".a
 
   
 container.innerHTML = '<div class="grupo">' +
-  globalState.apps.map(app =>
-    `<div class="app" ${app.nombre === 'Letterboxd' ? 'onclick="openLetterboxd()"' : ''} ${app.nombre === 'Notes' ? 'onclick="openNotes()"' : ''}>
-      <div class="icono" style="background-image:url('${app.icono}')"></div>
-      <p class="nombre">${app.nombre}</p>
-    </div>`
-  ).join('') +
+  globalState.apps.map(app => {
+    let clickEvent = '';
+    if (app.nombre === 'Letterboxd') clickEvent = 'onclick="openLetterboxd()"';
+    else if (app.nombre === 'Notes') clickEvent = 'onclick="openNotes()"';
+    else if (app.nombre === 'TikTok') clickEvent = 'onclick="openTikTok()"';
+
+    return `
+      <div class="app" ${clickEvent}>
+        <div class="icono" style="background-image:url('${app.icono}')"></div>
+        <p class="nombre">${app.nombre}</p>
+      </div>
+    `;
+  }).join('') +
   '</div>';
 
 
