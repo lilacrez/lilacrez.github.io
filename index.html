@@ -1575,6 +1575,247 @@
   outline: none;
   line-height: 1.4;
 }
+    /* TIKTOK ARAYÜZÜ */
+.tiktok-app {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  color: #ffffff;
+  z-index: 220;
+  display: flex;
+  flex-direction: column;
+  border-radius: 32px;
+  overflow: hidden;
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.35s;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.tiktok-app.open {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+/* ÜST HEADER (LIVE, For You vb.) */
+.tk-header {
+  position: absolute;
+  top: 35px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #888888;
+  z-index: 20;
+  padding: 0 15px;
+  box-sizing: border-box;
+}
+
+.tk-header .active-tab {
+  color: #ffffff;
+  position: relative;
+}
+
+.tk-header .active-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 25px;
+  height: 2px;
+  background-color: #ffffff;
+  border-radius: 2px;
+}
+
+.tk-search-icon {
+  margin-left: auto;
+  font-size: 16px;
+}
+
+.tk-live-icon {
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+}
+
+/* VİDEO AKIŞ ALANI (DİKEY SNAP KAYDIRMA) */
+.tk-feed {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+.tk-feed::-webkit-scrollbar {
+  display: none;
+}
+
+/* TEK BİR VİDEO KARTI */
+.tk-reel {
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  position: relative;
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tk-reel video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* SAĞ TARAF ETKİLEŞİM BUTONLARI */
+.tk-right-actions {
+  position: absolute;
+  right: 12px;
+  bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  z-index: 10;
+}
+
+.tk-action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tk-action-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 3px;
+}
+
+.tk-avatar-wrapper {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.tk-profile-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background-size: cover;
+  background-position: center;
+}
+
+.tk-follow-badge {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  background-color: #fe2c55;
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* SOL ALT VİDEO BİLGİLERİ VE AÇIKLAMA */
+.tk-video-info {
+  position: absolute;
+  left: 12px;
+  bottom: 75px;
+  right: 80px;
+  z-index: 10;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+}
+
+.tk-username {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.tk-caption {
+  font-size: 13px;
+  line-height: 1.35;
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tk-music-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+/* ALT NAVİGASYON ÇUBUĞU (TAB BAR) */
+.tk-tab-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 55px;
+  background-color: #000000;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 20;
+  padding-bottom: 15px;
+  border-top: 0.5px solid rgba(255,255,255,0.1);
+}
+
+.tk-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #777777;
+  font-size: 10px;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.tk-tab.active {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* TIKTOK ORTA + EKLEME BUTONU */
+.tk-plus-btn {
+  width: 42px;
+  height: 26px;
+  background: linear-gradient(90deg, #25f4ee 0%, #fe2c55 100%);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000000;
+  font-weight: bold;
+  font-size: 18px;
+}
     /* Tüm uygulama ve pencereler için şeffaf kaydırma çubuğu */
 *::-webkit-scrollbar {
   width: 5px;
@@ -2069,7 +2310,7 @@
     <h1>Notlar</h1>
 
     <div class="notes-list" id="notesList">
-      <!-- Notlar buraya dinamik eklenecek -->
+      
     </div>
   </div>
 
@@ -2100,6 +2341,49 @@
     <input type="text" id="noteTitleInput" class="note-title-input" placeholder="Başlık...">
     <textarea id="noteContentInput" class="note-content-input" placeholder="Notunuzu buraya yazın..."></textarea>
   </div>
+</div>
+            <!-- TIKTOK UYGULAMASI -->
+<div class="tiktok-app app-window" id="tiktokApp">
+  
+  <!-- Üst Sekmeler -->
+  <div class="tk-header">
+    <div class="tk-live-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="15" height="10" rx="2"/><path d="M17 12l5-3v6l-5-3z"/></svg>
+    </div>
+    <span>Community</span>
+    <span>Following</span>
+    <span class="active-tab">For You</span>
+    <div class="tk-search-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </div>
+  </div>
+
+  <!-- Dikey Kaydırılabilir Video Akışı -->
+  <div class="tk-feed" id="tkFeed">
+    <!-- Videolar JavaScript ile buraya otomatik yüklenecek -->
+  </div>
+
+  <!-- Alt Navigasyon Çubuğu (Sadece Home Aktif) -->
+  <div class="tk-tab-bar">
+    <div class="tk-tab active" onclick="openTikTok()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span>Home</span>
+    </div>
+    <div class="tk-tab">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Friends</span>
+    </div>
+    <div class="tk-plus-btn">＋</div>
+    <div class="tk-tab">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>Inbox</span>
+    </div>
+    <div class="tk-tab">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profile</span>
+    </div>
+  </div>
+
 </div>
               <!-- Ana Ekrana Dönüş Çubuğu (Home Bar) -->
 <div class="home-bar-container" id="homeBar">
@@ -3083,6 +3367,308 @@ window.backToProfile = function() {
   
   const lbContent = document.querySelector('.lb-content');
   if (lbContent) lbContent.scrollTop = 0;
+};
+    // 15-16 ADET VİDEO LİSTESİ (Buraya kendi video linklerini, kullanıcı adlarını ve açıklamalarını yazabilirsin)
+const tiktokVideos = [
+  {
+    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    user: "@theweeknd",
+    caption: "My favourite place on earth #XOTWOD #ahtdtour #abeltestaye #viral",
+    music: "Original Sound - The Weeknd",
+    avatar: "weeknd.jpg",
+    likes: "25.4K",
+    comments: "36",
+    bookmarks: "1,509",
+    shares: "1,084"
+  },
+  {
+    videoUrl: "https://www.w3schools.com/html/movie.mp4",
+    user: "@od3tte",
+    caption: "breakdown a little 🩰 ᝰ.ᐟ #ballet #soft",
+    music: "Original Sound - od3tte",
+    avatar: "odetteletterboxd.jpg",
+    likes: "142.8K",
+    comments: "842",
+    bookmarks: "12.4K",
+    shares: "3,210"
+  },
+  {
+    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    user: "@ic4rus",
+    caption: "babamı dövmediğim zamanlarda izlediğim filmler 🎬 #letterboxd",
+    music: "Original Sound - ic4rus",
+    avatar: "icarusletterboxd.jpg",
+    likes: "89.1K",
+    comments: "512",
+    bookmarks: "6,300",
+    shares: "1,450"
+  },
+  {
+    videoUrl: "https://www.w3schools.com/html/movie.mp4",
+    user: "@yoongi",
+    caption: "köprü çıkışını tutamadık amk ya #bts #suga",
+    music: "Original Sound - yoongi",
+    avatar: "yoongi.jpg",
+    likes: "55.3K",
+    comments: "930",
+    bookmarks: "2,100",
+    shares: "890"
+  },
+  {
+    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    user: "@rin_m",
+    caption: "kompresöre bakıyorum sadece sakin olun...",
+    music: "Original Sound - rin",
+    avatar: "rin.jpg",
+    likes: "12.9K",
+    comments: "45",
+    bookmarks: "410",
+    shares: "120"
+  },
+  {
+    videoUrl: "https://www.w3schools.com/html/movie.mp4",
+    user: "@woohyun",
+    caption: "benim tedarikçimi niye dövdünüz amına koyayım",
+    music: "Original Sound - woohyun",
+    avatar: "woohyun.jpg",
+    likes: "78.4K",
+    comments: "1.2K",
+    bookmarks: "4,500",
+    shares: "2,300"
+  },
+  {
+    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    user: "@hoseok",
+    caption: "yoongi dün gece senin yanında mıydı ?",
+    music: "Original Sound - hobi",
+    avatar: "hoseok.jpg",
+    likes: "34.2K",
+    comments: "180",
+    bookmarks: "1,100",
+    shares: "430"
+  },
+  {
+    videoUrl: "https://www.w3schools.com/html/movie.mp4",
+    user: "@gabin",
+    caption: "bastille meydanında polislere direnirken... flashback",
+    music: "Original Sound - gabin",
+    avatar: "gabin.jpg",
+    likes: "99.5K",
+    comments: "670",
+    bookmarks: "8,900",
+    shares: "3,400"
+  },
+  {
+    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    user: "@junsu",
+    caption: "havaalanına vardım, görüşürüz.",
+    music: "Original Sound - junsu",
+    avatar: "junsu.jpg",
+    likes: "18.6K",
+    comments: "92",
+    bookmarks: "300",
+    shares: "85"
+  },
+  {
+    videoUrl: "https://www.w3schools.com/html/movie.mp4",
+    user: "@daehyun",
+    caption: "hayatımın her günü acı çekerek...",
+    music: "Original Sound - baba",
+    avatar: "daehyun.jpg",
+    likes: "6.2K",
+    comments: "14",
+    bookmarks: "89",
+    shares: "21"
+  },
+  {
+    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    user: "@cinephile",
+    caption: "mulholland drive sahnesinden çıkamıyorum...",
+    music: "Original Sound - lynch",
+    avatar: "icarusletterboxd.jpg",
+    likes: "44.1K",
+    comments: "310",
+    bookmarks: "3,200",
+    shares: "920"
+  },
+  {
+    videoUrl: "https://www.w3schools.com/html/movie.mp4",
+    user: "@paris_texas",
+    caption: "mutsuzum. kırılmış bir şeyi onarmak yetmez.",
+    music: "Original Sound - soundtrack",
+    avatar: "odetteletterboxd.jpg",
+    likes: "112.0K",
+    comments: "940",
+    bookmarks: "15.3K",
+    shares: "4,100"
+  },
+  {
+    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    user: "@black_swan",
+    caption: "mükemmel olmak istiyorum sadece.",
+    music: "Original Sound - tchaikovsky",
+    avatar: "odetteletterboxd.jpg",
+    likes: "88.9K",
+    comments: "420",
+    bookmarks: "7,100",
+    shares: "1,900"
+  },
+  {
+    videoUrl: "https://www.w3schools.com/html/movie.mp4",
+    user: "@lost_highway",
+    caption: "Aşağıda bir adam var ve o sensin.",
+    music: "Original Sound - industrial",
+    avatar: "icarusletterboxd.jpg",
+    likes: "51.4K",
+    comments: "215",
+    bookmarks: "4,200",
+    shares: "880"
+  },
+  {
+    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    user: "@requiem_for",
+    caption: "hiçbir kimyasal bağımlılık masum değildir.",
+    music: "Lux Aeterna - Clint Mansell",
+    avatar: "icarusletterboxd.jpg",
+    likes: "204K",
+    comments: "1.8K",
+    bookmarks: "22.4K",
+    shares: "9,500"
+  },
+  {
+    videoUrl: "https://www.w3schools.com/html/movie.mp4",
+    user: "@aftersun_",
+    caption: "umarım callum bulamadığı huzuru bulmuştur...",
+    music: "Under Pressure - cover",
+    avatar: "odetteletterboxd.jpg",
+    likes: "167K",
+    comments: "1.5K",
+    bookmarks: "19.8K",
+    shares: "7,200"
+  }
+];
+
+// VİDEOLARI EKRANA YERLEŞTİRME VE KAYDIRMA YÖNETİMİ
+function renderTikTokFeed() {
+  const feed = document.getElementById("tkFeed");
+  if (!feed) return;
+
+  feed.innerHTML = "";
+
+  tiktokVideos.forEach((item, index) => {
+    feed.innerHTML += `
+      <div class="tk-reel">
+        <video src="${item.videoUrl}" loop playsinline muted onclick="togglePlay(this)"></video>
+        
+        <!-- Sol Alt Bilgiler -->
+        <div class="tk-video-info">
+          <div class="tk-username">${item.user}</div>
+          <div class="tk-caption">${item.caption}</div>
+          <div class="tk-music-bar">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span>${item.music}</span>
+          </div>
+        </div>
+
+        <!-- Sağ Taraf Butonlar -->
+        <div class="tk-right-actions">
+          <div class="tk-avatar-wrapper">
+            <div class="tk-profile-avatar" style="background-image: url('${item.avatar}');"></div>
+            <div class="tk-follow-badge">＋</div>
+          </div>
+
+          <div class="tk-action-item" onclick="likeVideo(this)">
+            <div class="tk-action-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <span>${item.likes}</span>
+          </div>
+
+          <div class="tk-action-item">
+            <div class="tk-action-icon">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="#ffffff"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <span>${item.comments}</span>
+          </div>
+
+          <div class="tk-action-item">
+            <div class="tk-action-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <span>${item.bookmarks}</span>
+          </div>
+
+          <div class="tk-action-item">
+            <div class="tk-action-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            </div>
+            <span>${item.shares}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  setupVideoIntersectionObserver();
+}
+
+// VİDEO OYNATMA / DURDURMA TIKLAMASI
+function togglePlay(videoEl) {
+  if (videoEl.paused) {
+    videoEl.play();
+  } else {
+    videoEl.pause();
+  }
+}
+
+// BEĞENİ BUTONU ANİMASYONU
+function likeVideo(element) {
+  const svg = element.querySelector("svg");
+  if (svg.getAttribute("fill") === "#ffffff") {
+    svg.setAttribute("fill", "#fe2c55");
+    svg.setAttribute("stroke", "#fe2c55");
+    svg.style.transform = "scale(1.2)";
+    setTimeout(() => { svg.style.transform = "scale(1)"; }, 200);
+  } else {
+    svg.setAttribute("fill", "#ffffff");
+    svg.setAttribute("stroke", "#ffffff");
+  }
+}
+
+//(Intersection Observer)
+function setupVideoIntersectionObserver() {
+  const reels = document.querySelectorAll(".tk-reel");
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const video = entry.target.querySelector("video");
+      if (entry.isIntersecting) {
+        video.currentTime = 0;
+        video.play().catch(e => console.log("Otomatik oynatma engellendi:", e));
+      } else {
+        video.pause();
+      }
+    });
+  }, { threshold: 0.6 });
+
+  reels.forEach(reel => observer.observe(reel));
+}
+
+// TİKTOK UYGULAMASINI AÇMA FONKSİYONU
+window.openTikTok = function() {
+  document.querySelectorAll(".app-window").forEach(app => {
+    app.classList.remove("open");
+    app.classList.remove("active");
+  });
+
+  const chatView = document.getElementById("waChatView");
+  if (chatView) chatView.classList.remove("active");
+
+  const tiktokApp = document.getElementById("tiktokApp");
+  if (tiktokApp) {
+    tiktokApp.classList.add("open");
+    renderTikTokFeed();
+  }
 };
   </script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
