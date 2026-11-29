@@ -668,6 +668,10 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
+  will-change: transform;
 }
 
 .photo-thumb {
@@ -2545,27 +2549,83 @@ function openLargePhoto(index) {
 
   viewer.classList.add("active");
 }
-    const photoViewerImage = document.querySelector(".photo-viewer-image");
-if (photoViewerImage) {
+    // CANLI PARMAK TAKİPLİ KAYDIRMA SİSTEMİ
+const photoViewerImage = document.querySelector(".photo-viewer-image");
+const largePhotoEl = document.getElementById("largePhoto");
+
+if (photoViewerImage && largePhotoEl) {
   let photoStartX = 0;
+  let currentTranslateX = 0;
+  let isDraggingPhoto = false;
 
   photoViewerImage.addEventListener("pointerdown", function(e) {
+    isDraggingPhoto = true;
     photoStartX = e.clientX;
+    currentTranslateX = 0;
+    largePhotoEl.style.transition = "none"; // Parmağı takip ederken gecikme olmasın
     photoViewerImage.setPointerCapture(e.pointerId);
   });
 
-  photoViewerImage.addEventListener("pointerup", function(e) {
-    const diffX = photoStartX - e.clientX;
-
-    // 40 pikselden fazla sola kaydırıldıysa sonraki fotoğrafa geç
-    if (diffX > 40 && currentPhotoIndex < photoLinks.length - 1) {
-      openLargePhoto(currentPhotoIndex + 1);
-    } 
-    // 40 pikselden fazla sağa kaydırıldıysa önceki fotoğrafa geç
-    else if (diffX < -40 && currentPhotoIndex > 0) {
-      openLargePhoto(currentPhotoIndex - 1);
+  photoViewerImage.addEventListener("pointermove", function(e) {
+    if (!isDraggingPhoto) return;
+    currentTranslateX = e.clientX - photoStartX;
+    
+    // En baştaki veya en sondaki fotoğraftaysa lastik gibi hafif direnç uygula
+    if ((currentPhotoIndex === 0 && currentTranslateX > 0) || 
+        (currentPhotoIndex === photoLinks.length - 1 && currentTranslateX < 0)) {
+      currentTranslateX *= 0.3;
     }
+    
+    largePhotoEl.style.transform = `translateX(${currentTranslateX}px)`;
   });
+
+  function finishPhotoSwipe() {
+    if (!isDraggingPhoto) return;
+    isDraggingPhoto = false;
+    largePhotoEl.style.transition = "transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease";
+
+    // Sola yeterince çekildiyse (Sonraki fotoğraf)
+    if (currentTranslateX < -35 && currentPhotoIndex < photoLinks.length - 1) {
+      largePhotoEl.style.transform = "translateX(-100%)";
+      largePhotoEl.style.opacity = "0";
+      
+      setTimeout(() => {
+        openLargePhoto(currentPhotoIndex + 1);
+        largePhotoEl.style.transition = "none";
+        largePhotoEl.style.transform = "translateX(100%)";
+        
+        requestAnimationFrame(() => {
+          largePhotoEl.style.transition = "transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease";
+          largePhotoEl.style.transform = "translateX(0)";
+          largePhotoEl.style.opacity = "1";
+        });
+      }, 150);
+    } 
+    // Sağa yeterince çekildiyse (Önceki fotoğraf)
+    else if (currentTranslateX > 35 && currentPhotoIndex > 0) {
+      largePhotoEl.style.transform = "translateX(100%)";
+      largePhotoEl.style.opacity = "0";
+      
+      setTimeout(() => {
+        openLargePhoto(currentPhotoIndex - 1);
+        largePhotoEl.style.transition = "none";
+        largePhotoEl.style.transform = "translateX(-100%)";
+        
+        requestAnimationFrame(() => {
+          largePhotoEl.style.transition = "transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease";
+          largePhotoEl.style.transform = "translateX(0)";
+          largePhotoEl.style.opacity = "1";
+        });
+      }, 150);
+    } 
+    // Yeterince çekilmediyse eski yerine geri oturt
+    else {
+      largePhotoEl.style.transform = "translateX(0)";
+    }
+  }
+
+  photoViewerImage.addEventListener("pointerup", finishPhotoSwipe);
+  photoViewerImage.addEventListener("pointercancel", finishPhotoSwipe);
 }
 
 // FOTOĞRAFTAN KÜTÜPHANEYE GERİ DÖN
