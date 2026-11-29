@@ -582,12 +582,13 @@
 
 .photos-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2px;
-  padding: 0 2px 12px;
-  overflow-y: auto;
+  padding: 2px;
+  width: 100%;
   flex: 1;
-  align-content: start;
+  overflow-y: auto;
+  box-sizing: border-box;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -659,16 +660,6 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-/* FOTOĞRAF GALERİSİ DÜZENİ */
-
-.photos-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2px;
-  width: 100%;
-  padding: 2px;
-  box-sizing: border-box;
 }
 
 .photo-thumb {
