@@ -4100,6 +4100,7 @@ container.innerHTML = '<div class="grupo">' +
     else if (app.nombre === 'Gmail') clickEvent = 'onclick="openGmail()"';
     else if (app.nombre === 'Calculator') clickEvent = 'onclick="openCalculator()"';
     else if (app.nombre === 'Maps') clickEvent = 'onclick="openMaps()"';
+    else if (app.nombre === 'Spotify') clickEvent = 'onclick="openSpotify()"';
 
     return `
       <div class="app" ${clickEvent}>
@@ -6324,6 +6325,11 @@ if (viewport) {
     }
   }, { passive: false });
 }
+    window.openSpotify = function() {
+  const playlistUrl = "https://open.spotify.com/playlist/52BrR11VRaYRNj15G2qhd1?si=79b64160bc454927";
+  window.open(playlistUrl, "_blank");
+};
+    
   </script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </body>
