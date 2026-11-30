@@ -2513,6 +2513,220 @@
   font-weight: 700;
   font-size: 17px;
 }
+    /* =================================================
+   GMAIL ARAYÜZÜ STİLLERİ
+================================================= */
+.gmail-app {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #131314;
+  color: #e3e3e3;
+  z-index: 240;
+  display: flex;
+  flex-direction: column;
+  border-radius: 32px;
+  overflow: hidden;
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.35s;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.gmail-app.open {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+/* Üst Arama Çubuğu / Header */
+.gm-header {
+  padding: 44px 16px 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #131314;
+  flex-shrink: 0;
+}
+.gm-search-bar {
+  flex: 1;
+  height: 48px;
+  background: #202124;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 16px;
+  color: #9aa0a6;
+  font-size: 15px;
+}
+.gm-profile-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #8ab4f8;
+  color: #202124;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.gm-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 20px;
+}
+.gm-scroll-area::-webkit-scrollbar { display: none; }
+
+.gm-section-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: #9aa0a6;
+  padding: 12px 16px 4px;
+  letter-spacing: 0.5px;
+}
+
+/* Depolama Alanı Uyarısı (Kırmızı Kutu) */
+.gm-storage-alert {
+  background: #8c1d18;
+  color: #f9dedc;
+  margin: 12px 16px;
+  padding: 16px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.gm-storage-alert strong { display: block; font-size: 15px; margin-bottom: 6px; color: #fff; }
+.gm-storage-btns {
+  display: flex;
+  gap: 20px;
+  margin-top: 12px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* Mail Kartları */
+.gm-mail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 10px 16px;
+  cursor: pointer;
+  position: relative;
+}
+.gm-mail-item:active { background: rgba(255,255,255,0.03); }
+
+.gm-mail-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #3c4043;
+  color: #e3e3e3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.gm-mail-content { flex: 1; min-width: 0; }
+.gm-mail-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+.gm-mail-sender { font-size: 14px; font-weight: 600; color: #e3e3e3; }
+.gm-mail-date { font-size: 11.5px; color: #9aa0a6; }
+.gm-mail-subject { font-size: 13.5px; color: #e3e3e3; font-weight: 500; margin-bottom: 2px; }
+.gm-mail-snippet { font-size: 12.5px; color: #9aa0a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Sol Yan Menü (Hamburger) */
+.gm-sidebar-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 300;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.gm-sidebar-overlay.active { display: block; opacity: 1; }
+
+.gm-sidebar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 100%;
+  background: #131314;
+  z-index: 310;
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  padding: 40px 0 20px;
+  box-sizing: border-box;
+  border-right: 0.5px solid #3c4043;
+}
+.gm-sidebar.active { transform: translateX(0); }
+.gm-sidebar-logo { font-size: 20px; font-weight: 600; color: #fff; padding: 0 24px 20px; display: flex; align-items: center; gap: 10px; }
+.gm-sidebar-list { flex: 1; overflow-y: auto; }
+.gm-sidebar-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  font-size: 14px;
+  color: #c4c7c5;
+  cursor: pointer;
+  border-top-right-radius: 22px;
+  border-bottom-right-radius: 22px;
+  margin-right: 12px;
+}
+.gm-sidebar-item:hover { background: rgba(255,255,255,0.05); }
+.gm-sidebar-item.active {
+  background: #8c1d18;
+  color: #f9dedc;
+  font-weight: 600;
+}
+.gm-sidebar-item span:last-child { font-size: 12px; }
+
+/* Mail Okuma / Detay Ekranı */
+.gm-detail-view {
+  position: absolute;
+  inset: 0;
+  background: #131314;
+  z-index: 260;
+  display: none;
+  flex-direction: column;
+}
+.gm-detail-view.active { display: flex; }
+.gm-detail-header {
+  height: 56px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.5px solid #3c4043;
+}
+.gm-detail-body {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+.gm-detail-textarea {
+  width: 100%;
+  height: 200px;
+  background: #202124;
+  border: 1px solid #3c4043;
+  border-radius: 12px;
+  color: #fff;
+  padding: 12px;
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+  margin-top: 15px;
+  box-sizing: border-box;
+}
   </style>
   
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -3231,7 +3445,7 @@
     <div class="tw-sidebar-profile">
       <div class="tw-sidebar-avatar" style="background-image: url('icarusletterboxd.jpg');"></div>
       <div style="font-weight: 800; font-size: 16px;" id="twSideName">tae</div>
-      <div style="color: #71767b; font-size: 13px;" id="twSideUsername">@taemirci</div>
+      <div style="color: #71767b; font-size: 13px;" id="twSideUsername">@ic4rus</div>
     </div>
     <div class="tw-sidebar-menu-items">
       <div class="tw-menu-item" onclick="openTwProfileTab(); closeTwSidebar();">
@@ -3283,7 +3497,7 @@
         <button class="tw-edit-profile-btn">Profili düzenle</button>
         <div class="tw-profile-names">
           <h2>tae</h2>
-          <p>@taemirci</p>
+          <p>@ic4rus</p>
         </div>
         <div class="tw-profile-bio">
           affedersiniz bi daha oynatır mısınız nolur gözlüğümü takmamışım
@@ -3332,6 +3546,82 @@
     </div>
     <div class="tw-nav-icon">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </div>
+  </div>
+
+</div>
+            <!-- GMAIL UYGULAMASI -->
+<div class="gmail-app app-window" id="gmailApp">
+
+  <!-- YAN MENÜ (HAMBURGER) -->
+  <div class="gm-sidebar-overlay" id="gmSidebarOverlay" onclick="closeGmSidebar()"></div>
+  <div class="gm-sidebar" id="gmSidebar">
+    <div class="gm-sidebar-logo">
+      <span style="color: #ea4335; font-size: 24px; font-weight: bold;">M</span> Gmail
+    </div>
+    <div class="gm-sidebar-list">
+      <div class="gm-sidebar-item"><span>All inboxes</span><span>99+</span></div>
+      <div class="gm-sidebar-item active"><span>Primary</span><span>99+</span></div>
+      <div class="gm-sidebar-item"><span>Social</span><span style="color:#8ab4f8;">14 new</span></div>
+      <div class="gm-sidebar-item"><span>Promotions</span><span style="color:#81c995;">87 new</span></div>
+      <div class="gm-sidebar-item"><span>Updates</span><span style="color:#f29900;">33 new</span></div>
+      <hr style="border:0; border-top:0.5px solid #3c4043; margin: 10px 0;">
+      <div class="gm-sidebar-item"><span>Starred</span></div>
+      <div class="gm-sidebar-item"><span>Snoozed</span></div>
+      <div class="gm-sidebar-item"><span>Important</span><span>14</span></div>
+      <div class="gm-sidebar-item"><span>Purchases</span></div>
+      <div class="gm-sidebar-item"><span>Sent</span></div>
+      <div class="gm-sidebar-item"><span>Scheduled</span></div>
+      <div class="gm-sidebar-item"><span>Outbox</span></div>
+      <div class="gm-sidebar-item"><span>Drafts</span></div>
+      <div class="gm-sidebar-item"><span>All mail</span></div>
+    </div>
+  </div>
+
+  <!-- ANA AKIŞ -->
+  <div style="display:flex; flex-direction:column; height:100%;" id="gmHomeView">
+    <div class="gm-header">
+      <div onclick="openGmSidebar()" style="cursor:pointer; color:#9aa0a6; display:flex;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </div>
+      <div class="gm-search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Search in mail</span>
+      </div>
+      <div class="gm-profile-btn">Y</div>
+    </div>
+
+    <div class="gm-scroll-area">
+      <div class="gm-section-title">Primary</div>
+
+      <!-- Depolama Uyarısı Kutusu -->
+      <div class="gm-storage-alert">
+        <strong>Can't send and receive emails</strong>
+        Your storage is full. Emails sent to you will be bounced back to the sender and can't be recovered later.
+        <div class="gm-storage-btns">
+          <span>Get storage</span>
+          <span>Clean up space</span>
+        </div>
+      </div>
+
+      <!-- Mailler Listesi (Görsellerdeki Tam Metinlerle) -->
+      <div id="gmMailList"></div>
+    </div>
+  </div>
+
+  <!-- MAIL DETAY EKRANI -->
+  <div class="gm-detail-view" id="gmDetailView">
+    <div class="gm-detail-header">
+      <div onclick="closeGmDetail()" style="cursor:pointer; color:#e3e3e3; display:flex;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </div>
+      <div style="display:flex; gap:16px; color:#e3e3e3;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+      </div>
+    </div>
+    <div class="gm-detail-body" id="gmDetailContent">
+      <!-- Seçilen mailin detay içeriği buraya dolacak -->
     </div>
   </div>
 
@@ -3469,6 +3759,7 @@ container.innerHTML = '<div class="grupo">' +
     else if (app.nombre === 'Notes') clickEvent = 'onclick="openNotes()"';
     else if (app.nombre === 'TikTok') clickEvent = 'onclick="openTikTok()"';
     else if (app.nombre === 'X') clickEvent = 'onclick="openTwitter()"';
+    else if (app.nombre === 'Gmail') clickEvent = 'onclick="openGmail()"';
 
     return `
       <div class="app" ${clickEvent}>
@@ -5263,16 +5554,16 @@ if (storyViewerEl) {
 }
     // 10 Adet Örnek Tweet Verisi
 const twTweets = [
-  { id: 1, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "3sa", text: "keşke yapışsa bana yapışık olsak bir bütün adeta", image: "https://lilacrez.github.io/indir%20(24).jpg", replies: 12, reposts: 45, likes: 320 },
-  { id: 2, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "8sa", text: "sevgilim tatlılık yapıp insan içinde telefona doğru sırıtıyo diye kaza yapıp gelen müşteriye odaklanamadık adam bacağını tutup yürürken biz 😅", image: "", replies: 8, reposts: 19, likes: 145 },
-  { id: 3, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "29 Kas", text: "sevgilim isterse 7/24 yazarım her gün hazırlanırım buluşurum tüm aboneliklerimin şifresini veririm fotolarını telefon kabıma cüzdanıma alnıma koyarım tüm pplerimi onunla yaparım ismini kolye takarım bioma kilit koyarım bize görünen sevgililer yok bi de görünmeseydik", image: "", replies: 56, reposts: 128, likes: 1200 },
-  { id: 4, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "28 Kas", text: "gece 3 mesaisi yine başladı gözler kayıyor", image: "https://lilacrez.github.io/indir%20(50).jpg", replies: 4, reposts: 12, likes: 98 },
-  { id: 5, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "25 Kas", text: "ulan araba bozuldu yine ortalıkta kaldık tam macera arıyoduk zaten", image: "", replies: 2, reposts: 5, likes: 64 },
-  { id: 6, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "22 Kas", text: "kahve olmadan asla uyanamayacağım bu hayat", image: "", replies: 10, reposts: 8, likes: 210 },
-  { id: 7, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "20 Kas", text: "eski filmleri arka arkaya izleme gecesi", image: "", replies: 15, reposts: 30, likes: 430 },
-  { id: 8, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "18 Kas", text: "sokaklar bu saatte çok sessiz ve güzel", image: "", replies: 6, reposts: 14, likes: 175 },
-  { id: 9, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "15 Kas", text: "garajda sabaha kadar müzik dinledik", image: "", replies: 19, reposts: 22, likes: 310 },
-  { id: 10, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "12 Kas", text: "yine harika bir gün bitti", image: "", replies: 3, reposts: 9, likes: 88 }
+  { id: 1, user: "tae", username: "@ic4rus", avatar: "icarusletterboxd.jpg", time: "2sa", text: "bilmiyorum", image: "https://lilacrez.github.io/indir%20(24).jpg", replies: 12, reposts: 45, likes: 320 },
+  { id: 2, user: "tae", username: "@ic4rus", avatar: "icarusletterboxd.jpg", time: "7sa", text: "sevgilim tatlılık yapıp insan içinde telefona doğru sırıtıyo diye kaza yapıp gelen müşteriye odaklanamadık adam bacağını tutup yürürken biz 😅", image: "", replies: 8, reposts: 19, likes: 145 },
+  { id: 3, user: "tae", username: "@ic4rus", avatar: "icarusletterboxd.jpg", time: "29 Kas", text: "sevgilim isterse 7/24 yazarım her gün hazırlanırım buluşurum tüm aboneliklerimin şifresini veririm fotolarını telefon kabıma cüzdanıma alnıma koyarım tüm pplerimi onunla yaparım ismini kolye takarım bioma kilit koyarım bize görünen sevgililer yok bi de görünmeseydik", image: "", replies: 56, reposts: 128, likes: 1200 },
+  { id: 4, user: "tae", username: "@ic4rus", avatar: "icarusletterboxd.jpg", time: "28 Kas", text: "gece 3 mesaisi yine başladı gözler kayıyor", image: "https://lilacrez.github.io/indir%20(50).jpg", replies: 4, reposts: 12, likes: 98 },
+  { id: 5, user: "tae", username: "@ic4rus", avatar: "icarusletterboxd.jpg", time: "25 Kas", text: "ulan araba bozuldu yine ortalıkta kaldık tam macera arıyoduk zaten", image: "", replies: 2, reposts: 5, likes: 64 },
+  { id: 6, user: "tae", username: "@ic4rus", avatar: "icarusletterboxd.jpg", time: "22 Kas", text: "kahve olmadan asla uyanamayacağım bu hayat", image: "", replies: 10, reposts: 8, likes: 210 },
+  { id: 7, user: "tae", username: "@ic4rus", avatar: "icarusletterboxd.jpg", time: "20 Kas", text: "eski filmleri arka arkaya izleme gecesi", image: "", replies: 15, reposts: 30, likes: 430 },
+  { id: 8, user: "tae", username: "@ic4rus", avatar: "icarusletterboxd.jpg", time: "18 Kas", text: "sokaklar bu saatte çok sessiz ve güzel", image: "", replies: 6, reposts: 14, likes: 175 },
+  { id: 9, user: "tae", username: "@ic4rus", avatar: "icarusletterboxd.jpg", time: "15 Kas", text: "garajda sabaha kadar müzik dinledik", image: "", replies: 19, reposts: 22, likes: 310 },
+  { id: 10, user: "tae", username: "@ic4rus", avatar: "icarusletterboxd.jpg", time: "12 Kas", text: "yine harika bir gün bitti", image: "", replies: 3, reposts: 9, likes: 88 }
 ];
 
 // Tweetleri Ana Sayfa Akışına ve Profile Yükleme (Şeffaf SVG İkonlu)
@@ -5405,6 +5696,170 @@ window.openTwProfileTab = function() {
 window.closeTwDetail = function() {
   document.getElementById("twDetailView").classList.remove("active");
 }
+    // 10 Adet Gmail Verisi (Gönderdiğin Ekran Görüntülerindeki Metinlerin Aynısı)
+const gmEmails = [
+  {
+    id: 1,
+    sender: "Üniversite Ders Sistemi",
+    initials: "Ü",
+    date: "Dün",
+    subject: "Konu: [Ödev Teslim Edilmedi] Elektronik Devreler – Ödev 2",
+    snippet: "Ödevinizin teslim süresi dolmuştur...",
+    fullText: "Sayın Öğrencimiz,\n\nElektronik Devreler dersi kapsamında verilmiş olan Ödev 2'nin son teslim tarihi geçmiş ve sistem üzerinde herhangi bir gönderiminiz tespit edilmemiştir.\n\nNot ortalamanızı etkilememesi için en kısa sürede mazeret bildirmeniz gerekmektedir."
+  },
+  {
+    id: 2,
+    sender: "Asistan Lee Hyun-woo",
+    initials: "A",
+    date: "Pazartesi",
+    subject: "Konu: Laboratuvar dersi devam kontrolü",
+    snippet: "Laboratuvar dersine katılmadığınız için deney puanınız...",
+    fullText: "Merhaba,\n\nGeçtiğimiz hafta gerçekleştirilen laboratuvar seansına katılım sağlamadığınız tespit edilmiştir. Bu durum ilgili deney puanınızın sıfırlanmasına neden olmuştur.\n\nBilgilerinize sunarım."
+  },
+  {
+    id: 3,
+    sender: "Öğrenci İşleri – Akademik İşler Birimi",
+    initials: "Ö",
+    date: "27 Kasım",
+    subject: "Konu: 2026-2027 Güz Dönemi Akademik Uyarı Bildirimi",
+    snippet: "Akademik durumunuzla ilgili önemli bilgilendirme...",
+    fullText: "Değerli Öğrencimiz,\n\n2026-2027 Güz dönemi ara sınav sonuçları ve genel akademik durumunuz değerlendirilmiştir. Danışman hocamınızla görüşmeniz tavsiye edilir."
+  },
+  {
+    id: 4,
+    sender: "Bölüm Sekreterliği",
+    initials: "B",
+    date: "Bugün",
+    subject: "Konu: [Elektrik-Elektronik Mühendisliği] Devamsızlık hakkında bilgilendirme",
+    snippet: "Bazı derslerinizde devamsızlık sayınızın arttığı tespit edilmiştir...",
+    fullText: "Önemli Duyuru:\n\nBölümümüz bünyesinde yürütülen derslerde yapılan son yoklamalarda devamsızlık sınırına yaklaşan veya aşan öğrenciler tespit edilmiştir. Durumunuzu öğrenci bilgi sisteminden kontrol ediniz."
+  },
+  {
+    id: 5,
+    sender: "Profesör Kim Min-su",
+    initials: "K",
+    date: "Dün",
+    subject: "Konu: Devre Teorisi dersi hakkında",
+    snippet: "Son üç haftadır derslerime katılmadığınızı fark ettim...",
+    fullText: "Taehyung,\n\nSon üç haftadır Devre Teorisi derslerimde yoksun. Sınav haftası yaklaşırken bu devamsızlık sorun yaratabilir. Görüşmek üzere odama uğra."
+  },
+  {
+    id: 6,
+    sender: "Yönetici Asistanı",
+    initials: "Y",
+    date: "Bugün",
+    subject: "[HANMOTOR] Yönetim Kurulu Toplantısı – Bilgilendirme",
+    snippet: "Yönetim kurulu toplantısına ilişkin gündem ve katılımcı listesi ekte paylaşılmıştır.",
+    fullText: "Sayın Yetkili,\n\nÖnümüzdeki hafta gerçekleştirilecek olan yönetim kurulu toplantısının gündem maddeleri ve detaylı katılımcı listesi ekteki dokümanda yer almaktadır."
+  },
+  {
+    id: 7,
+    sender: "İnsan Kaynakları Direktörlüğü",
+    initials: "İ",
+    date: "Dün",
+    subject: "Yönetici Adayları Gelişim Programı",
+    snippet: "Şirketimizin gelecek dönem yönetici yetiştirme programına ilişkin planlama...",
+    fullText: "Değerli Çalışanımız,\n\nŞirket içi kariyer planlaması kapsamında yürütülen Yönetim Adayları Gelişim Programı başvuruları başlamıştır."
+  },
+  {
+    id: 8,
+    sender: "Finans Departmanı",
+    initials: "F",
+    date: "28 Kasım",
+    subject: "2026 Yılı Üçüncü Çeyrek Finansal Raporu",
+    snippet: "Şirketin üçüncü çeyrek finansal performansına ilişkin rapor bilginize sunulmuştur.",
+    fullText: "İlgili Departmanların Dikkatine,\n\n2026 yılı 3. çeyrek dönemi mali bilançolarımız ve karlılık analiz raporumuz ekte sunulmuştur."
+  },
+  {
+    id: 9,
+    sender: "Ar-Ge Direktörlüğü",
+    initials: "A",
+    date: "27 Kasım",
+    subject: "Yeni Nesil Elektrikli Araç Platformu – Proje Sunumu",
+    snippet: "Elektrikli araç platformunun geliştirme sürecine ilişkin sunum dosyası...",
+    fullText: "Takım Arkadaşlar,\n\nYeni nesil elektrikli araç prototipimizin simülasyon sonuçları ve sonraki AR-GE aşamaları toplantıda ele alınacaktır."
+  },
+  {
+    id: 10,
+    sender: "Hukuk Departmanı",
+    initials: "H",
+    date: "25 Kasım",
+    subject: "Gizlilik ve Bilgi Güvenliği Taahhütnamesi",
+    snippet: "Şirket içi dokümanlara erişiminiz kapsamında güncel taahhütname...",
+    fullText: "Sayın Çalışanımız,\n\nBilgi güvenliği prosedürlerimiz gereği güncellenen gizlilik taahhütnamesini okuyup onaylamanız gerekmektedir."
+  }
+];
+
+function renderGmailList() {
+  const list = document.getElementById("gmMailList");
+  if (!list) return;
+  list.innerHTML = "";
+
+  gmEmails.forEach(mail => {
+    list.innerHTML += `
+      <div class="gm-mail-item" onclick="openGmDetail(${mail.id})">
+        <div class="gm-mail-avatar">${mail.initials}</div>
+        <div class="gm-mail-content">
+          <div class="gm-mail-top">
+            <span class="gm-mail-sender">${mail.sender}</span>
+            <span class="gm-mail-date">${mail.date}</span>
+          </div>
+          <div class="gm-mail-subject">${mail.subject}</div>
+          <div class="gm-mail-snippet">${mail.snippet}</div>
+        </div>
+      </div>
+    `;
+  });
+}
+
+window.openGmail = function() {
+  document.querySelectorAll(".app-window").forEach(app => {
+    app.classList.remove("open", "active");
+  });
+  document.getElementById("gmailApp").classList.add("open");
+  renderGmailList();
+};
+
+window.openGmSidebar = function() {
+  document.getElementById("gmSidebar").classList.add("active");
+  document.getElementById("gmSidebarOverlay").classList.add("active");
+};
+
+window.closeGmSidebar = function() {
+  document.getElementById("gmSidebar").classList.remove("active");
+  document.getElementById("gmSidebarOverlay").classList.remove("active");
+};
+
+window.openGmDetail = function(id) {
+  const mail = gmEmails.find(m => m.id === id);
+  if (!mail) return;
+
+  const content = document.getElementById("gmDetailContent");
+  content.innerHTML = `
+    <h2 style="font-size:18px; font-weight:600; color:#fff; margin-bottom:10px;">${mail.subject}</h2>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <div style="display:flex; gap:10px; align-items:center;">
+        <div class="gm-mail-avatar" style="width:36px; height:36px; font-size:13px;">${mail.initials}</div>
+        <div>
+          <div style="font-weight:600; font-size:14px; color:#fff;">${mail.sender}</div>
+          <div style="font-size:11.5px; color:#9aa0a6;">Kime: bana</div>
+        </div>
+      </div>
+      <span style="font-size:12px; color:#9aa0a6;">${mail.date}</span>
+    </div>
+    <div style="font-size:14px; color:#c4c7c5; line-height:1.5; white-space:pre-line;">${mail.fullText}</div>
+    
+    <!-- Senin ekleme yapabilmen için bırakılan düzenleme alanı -->
+    <div style="margin-top:20px; font-size:12.5px; color:#9aa0a6;">Devamını buraya yazabilirsin:</div>
+    <textarea class="gm-detail-textarea" placeholder="Mail içeriğinin devamını buraya yaz..."></textarea>
+  `;
+
+  document.getElementById("gmDetailView").classList.add("active");
+};
+
+window.closeGmDetail = function() {
+  document.getElementById("gmDetailView").classList.remove("active");
+};
   </script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </body>
