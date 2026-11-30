@@ -11,7 +11,7 @@
       overflow-x: hidden;
       color: #666;
       margin: 0 auto;
-      background: #000;
+      background: #000
       font-family: 'Roboto', sans-serif;
       user-select: none;
     }
@@ -2143,6 +2143,376 @@
   position: absolute; inset: 0; background: #000; z-index: 250; display: none; flex-direction: column; padding-top: 34px;
 }
 .ig-dm-chat-box.active { display: flex; }
+    /* =================================================
+   X (TWITTER) ARAYÜZÜ STİLLERİ
+================================================= */
+.twitter-app {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  color: #ffffff;
+  z-index: 235;
+  display: flex;
+  flex-direction: column;
+  border-radius: 32px;
+  overflow: hidden;
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.35s;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.twitter-app.open {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+/* Üst Header */
+.tw-header {
+  height: 50px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.5px solid #2f3336;
+  flex-shrink: 0;
+  background: #000;
+  position: relative;
+  z-index: 10;
+}
+
+.tw-avatar-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+}
+
+.tw-header-icons {
+  display: flex;
+  gap: 20px;
+  color: #fff;
+}
+
+/* İçerik Alanı */
+.tw-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 60px;
+}
+.tw-scroll-area::-webkit-scrollbar { display: none; }
+
+/* Profil Sekmesi & Header */
+.tw-profile-cover {
+  width: 100%;
+  height: 120px;
+  background-size: cover;
+  background-position: center;
+  background-color: #333;
+}
+
+.tw-profile-header-info {
+  padding: 12px 16px;
+  position: relative;
+}
+
+.tw-profile-big-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  border: 4px solid #000;
+  margin-top: -45px;
+  margin-bottom: 10px;
+  background-color: #222;
+}
+
+.tw-edit-profile-btn {
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  border: 1px solid #536471;
+  background: transparent;
+  color: #fff;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tw-profile-names h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.tw-profile-names p {
+  font-size: 13px;
+  color: #71767b;
+  margin-bottom: 10px;
+}
+
+.tw-profile-bio {
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #e7e9ea;
+  margin-bottom: 10px;
+}
+
+.tw-profile-joined {
+  font-size: 13px;
+  color: #71767b;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tw-profile-stats {
+  display: flex;
+  gap: 20px;
+  font-size: 13px;
+  color: #71767b;
+  margin-bottom: 15px;
+}
+
+.tw-profile-stats strong {
+  color: #fff;
+}
+
+/* Profil Sekme Çubuğu (Gönderiler, Yanıtlar vb.) */
+.tw-profile-tabs {
+  display: flex;
+  border-bottom: 0.5px solid #2f3336;
+}
+
+.tw-profile-tab {
+  flex: 1;
+  text-align: center;
+  padding: 14px 0;
+  font-size: 13px;
+  font-weight: 650;
+  color: #71767b;
+  cursor: pointer;
+  position: relative;
+}
+
+.tw-profile-tab.active {
+  color: #fff;
+}
+
+.tw-profile-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 4px;
+  background-color: #1d9bf0;
+  border-radius: 2px;
+}
+
+/* Tweet Kartları */
+.tw-tweet {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 0.5px solid #2f3336;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.tw-tweet:active {
+  background: rgba(255,255,255,0.03);
+}
+
+.tw-tweet-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+.tw-tweet-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.tw-tweet-meta {
+  display: flex;
+  gap: 6px;
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+
+.tw-tweet-name {
+  font-weight: 700;
+  color: #fff;
+}
+
+.tw-tweet-username, .tw-tweet-time {
+  color: #71767b;
+}
+
+.tw-tweet-text {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #e7e9ea;
+  margin-bottom: 10px;
+  word-break: break-word;
+}
+
+.tw-tweet-img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-top: 8px;
+  border: 0.5px solid #2f3336;
+}
+
+.tw-tweet-actions {
+  display: flex;
+  justify-content: space-between;
+  max-width: 85%;
+  color: #71767b;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.tw-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.tw-action-btn:hover { color: #1d9bf0; }
+
+/* Alt Navigasyon Çubuğu */
+.tw-bottom-nav {
+  height: 50px;
+  background-color: #000;
+  border-top: 0.5px solid #2f3336;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.tw-nav-icon {
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SOL YAN MENÜ (HAMBURGER) */
+.tw-sidebar-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 300;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.tw-sidebar-overlay.active {
+  display: block;
+  opacity: 1;
+}
+
+.tw-sidebar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100%;
+  background: #000000;
+  z-index: 310;
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  padding: 40px 0 20px;
+  box-sizing: border-box;
+  border-right: 0.5px solid #2f3336;
+}
+.tw-sidebar.active {
+  transform: translateX(0);
+}
+
+.tw-sidebar-profile {
+  padding: 0 20px 20px;
+  border-bottom: 0.5px solid #2f3336;
+}
+
+.tw-sidebar-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  margin-bottom: 10px;
+}
+
+.tw-sidebar-menu-items {
+  padding: 15px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tw-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 20px;
+  font-size: 17px;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+}
+.tw-menu-item:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.tw-menu-item svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+/* TWEET DETAY (BÜYÜME) EKRANI */
+.tw-detail-view {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  z-index: 250;
+  display: none;
+  flex-direction: column;
+}
+.tw-detail-view.active {
+  display: flex;
+}
+
+.tw-detail-header {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 16px;
+  border-bottom: 0.5px solid #2f3336;
+  font-weight: 700;
+  font-size: 17px;
+}
   </style>
   
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -2851,7 +3221,121 @@
     </div>
   </div>
 
-</div> 
+</div>
+            <!-- X (TWITTER) UYGULAMASI -->
+<div class="twitter-app app-window" id="twitterApp">
+
+  <!-- YAN MENÜ (HAMBURGER) -->
+  <div class="tw-sidebar-overlay" id="twSidebarOverlay" onclick="closeTwSidebar()"></div>
+  <div class="tw-sidebar" id="twSidebar">
+    <div class="tw-sidebar-profile">
+      <div class="tw-sidebar-avatar" style="background-image: url('icarusletterboxd.jpg');"></div>
+      <div style="font-weight: 800; font-size: 16px;" id="twSideName">tae</div>
+      <div style="color: #71767b; font-size: 13px;" id="twSideUsername">@taemirci</div>
+    </div>
+    <div class="tw-sidebar-menu-items">
+      <div class="tw-menu-item" onclick="openTwProfileTab(); closeTwSidebar();">
+        <svg viewBox="0 0 24 24"><path d="M3 12c0-4.97 4.03-9 9-9s9 4.03 9 9-4.03 9-9 9-9-4.03-9-9zm9 7c3.87 0 7-3.13 7-7s-3.13-7-7-7-7 3.13-7 7 3.13 7 7 7zm0-11c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/></svg>
+        Profil
+      </div>
+      <div class="tw-menu-item">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        Listeler
+      </div>
+      <div class="tw-menu-item">
+        <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 5.02c.65-.79 1.09-1.89.97-2.99-.96.04-2.13.64-2.81 1.43-.61.7-1.14 1.81-1 2.88 1.08.08 2.18-.53 2.84-1.32z"/></svg>
+        Yer işaretleri
+      </div>
+      <div class="tw-menu-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        Ayarlar ve gizlilik
+      </div>
+    </div>
+  </div>
+
+  <!-- ANA EKRAN / AKIŞ -->
+  <div class="tw-view active" id="twHomeView" style="display:flex; flex-direction:column; height:100%;">
+    <div class="tw-header">
+      <div class="tw-avatar-btn" style="background-image: url('icarusletterboxd.jpg');" onclick="openTwSidebar()"></div>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3v18m9-9H3"/></svg>
+    </div>
+    <div class="tw-scroll-area" id="twFeedContainer">
+      <!-- 10 adet tweet buraya JS ile yüklenecek -->
+    </div>
+  </div>
+
+  <!-- PROFİL SAYFASI -->
+  <div class="tw-view" id="twProfileView" style="display:none; flex-direction:column; height:100%;">
+    <div class="tw-header">
+      <div style="display:flex; align-items:center; gap:16px;">
+        <span style="font-size:22px; cursor:pointer;" onclick="switchTwTab('home')">←</span>
+        <div>
+          <div style="font-weight:800; font-size:16px;">tae</div>
+          <div style="font-size:11px; color:#71767b;">88 Gönderi</div>
+        </div>
+      </div>
+    </div>
+    <div class="tw-scroll-area">
+      <div class="tw-profile-cover" style="background-image: url('icarusheaderletter.jpg');"></div>
+      <div class="tw-profile-header-info">
+        <div class="tw-profile-big-avatar" style="background-image: url('icarusletterboxd.jpg');"></div>
+        <button class="tw-edit-profile-btn">Profili düzenle</button>
+        <div class="tw-profile-names">
+          <h2>tae</h2>
+          <p>@taemirci</p>
+        </div>
+        <div class="tw-profile-bio">
+          affedersiniz bi daha oynatır mısınız nolur gözlüğümü takmamışım
+        </div>
+        <div class="tw-profile-joined">
+          📅 Mart 2021 tarihinde katıldı
+        </div>
+        <div class="tw-profile-stats">
+          <span><strong>88</strong> Takip edilen</span>
+          <span><strong>263</strong> Takipçi</span>
+        </div>
+      </div>
+      <div class="tw-profile-tabs">
+        <div class="tw-profile-tab active">Gönderiler</div>
+        <div class="tw-profile-tab">Yanıtlar</div>
+        <div class="tw-profile-tab">Medya</div>
+        <div class="tw-profile-tab">Beğeniler</div>
+      </div>
+      <div id="twProfileTweetsContainer">
+        <!-- Profildeki tweetler -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TWEET DETAY (BÜYÜME) EKRANI -->
+  <div class="tw-detail-view" id="twDetailView">
+    <div class="tw-detail-header">
+      <span style="cursor:pointer;" onclick="closeTwDetail()">←</span>
+      <span>Gönderi</span>
+    </div>
+    <div class="tw-scroll-area" id="twDetailContent" style="padding: 16px;">
+      <!-- Seçilen tweetin büyük hali buraya gelecek -->
+    </div>
+  </div>
+
+  <!-- ALT NAVİGASYON ÇUBUĞU -->
+  <div class="tw-bottom-nav">
+    <div class="tw-nav-icon" onclick="switchTwTab('home')">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/><path d="M12 3C6.48 3 2 7.48 2 13s4.48 10 10 10 10-4.48 10-10S17.52 3 12 3zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+    </div>
+    <div class="tw-nav-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </div>
+    <div class="tw-nav-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    </div>
+    <div class="tw-nav-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </div>
+  </div>
+
+</div>
               <!-- Ana Ekrana Dönüş Çubuğu (Home Bar) -->
 <div class="home-bar-container" id="homeBar">
     <div class="home-bar"></div>
@@ -2984,6 +3468,7 @@ container.innerHTML = '<div class="grupo">' +
     else if (app.nombre === 'Instagram') clickEvent = 'onclick="openInstagram()"';
     else if (app.nombre === 'Notes') clickEvent = 'onclick="openNotes()"';
     else if (app.nombre === 'TikTok') clickEvent = 'onclick="openTikTok()"';
+    else if (app.nombre === 'X') clickEvent = 'onclick="openTwitter()"';
 
     return `
       <div class="app" ${clickEvent}>
@@ -4775,6 +5260,150 @@ if (storyViewerEl) {
       nextStory();
     }
   };
+}
+    // 10 Adet Örnek Tweet Verisi
+const twTweets = [
+  { id: 1, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "3sa", text: "keşke yapışsa bana yapışık olsak bir bütün adeta", image: "https://lilacrez.github.io/indir%20(24).jpg", replies: 12, reposts: 45, likes: 320 },
+  { id: 2, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "8sa", text: "sevgilim tatlılık yapıp insan içinde telefona doğru sırıtıyo diye kaza yapıp gelen müşteriye odaklanamadık adam bacağını tutup yürürken biz 😅", image: "", replies: 8, reposts: 19, likes: 145 },
+  { id: 3, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "29 Kas", text: "sevgilim isterse 7/24 yazarım her gün hazırlanırım buluşurum tüm aboneliklerimin şifresini veririm fotolarını telefon kabıma cüzdanıma alnıma koyarım tüm pplerimi onunla yaparım ismini kolye takarım bioma kilit koyarım bize görünen sevgililer yok bi de görünmeseydik", image: "", replies: 56, reposts: 128, likes: 1200 },
+  { id: 4, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "28 Kas", text: "gece 3 mesaisi yine başladı gözler kayıyor", image: "https://lilacrez.github.io/indir%20(50).jpg", replies: 4, reposts: 12, likes: 98 },
+  { id: 5, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "25 Kas", text: "ulan araba bozuldu yine ortalıkta kaldık tam macera arıyoduk zaten", image: "", replies: 2, reposts: 5, likes: 64 },
+  { id: 6, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "22 Kas", text: "kahve olmadan asla uyanamayacağım bu hayat", image: "", replies: 10, reposts: 8, likes: 210 },
+  { id: 7, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "20 Kas", text: "eski filmleri arka arkaya izleme gecesi", image: "", replies: 15, reposts: 30, likes: 430 },
+  { id: 8, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "18 Kas", text: "sokaklar bu saatte çok sessiz ve güzel", image: "", replies: 6, reposts: 14, likes: 175 },
+  { id: 9, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "15 Kas", text: "garajda sabaha kadar müzik dinledik", image: "", replies: 19, reposts: 22, likes: 310 },
+  { id: 10, user: "tae", username: "@taemirci", avatar: "icarusletterboxd.jpg", time: "12 Kas", text: "yine harika bir gün bitti", image: "", replies: 3, reposts: 9, likes: 88 }
+];
+
+// Tweetleri Ana Sayfa Akışına ve Profile Yükleme (Şeffaf SVG İkonlu)
+function renderTwFeeds() {
+  const feedContainer = document.getElementById("twFeedContainer");
+  const profileContainer = document.getElementById("twProfileTweetsContainer");
+  if (!feedContainer) return;
+
+  feedContainer.innerHTML = "";
+  profileContainer.innerHTML = "";
+
+  twTweets.forEach(t => {
+    const tweetHtml = `
+      <div class="tw-tweet" onclick="openTwDetail(${t.id})">
+        <div class="tw-tweet-avatar" style="background-image: url('${t.avatar}');"></div>
+        <div class="tw-tweet-body">
+          <div class="tw-tweet-meta">
+            <span class="tw-tweet-name">${t.user}</span>
+            <span class="tw-tweet-username">${t.username}</span>
+            <span class="tw-tweet-time">· ${t.time}</span>
+          </div>
+          <div class="tw-tweet-text">${t.text}</div>
+          ${t.image ? `<img class="tw-tweet-img" src="${t.image}" alt="">` : ''}
+          <div class="tw-tweet-actions">
+            <div class="tw-action-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>${t.replies}</span>
+            </div>
+            <div class="tw-action-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              <span>${t.reposts}</span>
+            </div>
+            <div class="tw-action-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <span>${t.likes}</span>
+            </div>
+            <div class="tw-action-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    feedContainer.innerHTML += tweetHtml;
+    profileContainer.innerHTML += tweetHtml;
+  });
+}
+
+// Tweet Detay (Büyüme) Ekranı (Şeffaf SVG İkonlu)
+window.openTwDetail = function(id) {
+  const tweet = twTweets.find(t => t.id === id);
+  if (!tweet) return;
+
+  const detailContent = document.getElementById("twDetailContent");
+  detailContent.innerHTML = `
+    <div style="display:flex; gap:12px; margin-bottom:12px;">
+      <div style="width:48px; height:48px; border-radius:50%; background-image:url('${tweet.avatar}'); background-size:cover;"></div>
+      <div>
+        <div style="font-weight:800; font-size:15px; color:#fff;">${tweet.user}</div>
+        <div style="font-size:13px; color:#71767b;">${tweet.username}</div>
+      </div>
+    </div>
+    <div style="font-size:18px; line-height:1.5; color:#e7e9ea; margin-bottom:15px;">${tweet.text}</div>
+    ${tweet.image ? `<img src="${tweet.image}" style="width:100%; border-radius:16px; margin-bottom:15px;">` : ''}
+    <div style="font-size:13px; color:#71767b; border-top:0.5px solid #2f3336; border-bottom:0.5px solid #2f3336; padding:12px 0; margin-bottom:15px;">
+      ${tweet.time} · <strong>15.4K</strong> Görüntülenme
+    </div>
+    <div style="display:flex; justify-content:space-around; color:#71767b; font-size:15px;">
+      <div style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>${tweet.replies}</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        <span>${tweet.reposts}</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span>${tweet.likes}</span>
+      </div>
+      <div style="cursor:pointer;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("twDetailView").classList.add("active");
+};
+
+// X Uygulamasını Açma Fonksiyonu
+window.openTwitter = function() {
+  document.querySelectorAll(".app-window").forEach(app => {
+    app.classList.remove("open", "active");
+  });
+  document.getElementById("twitterApp").classList.add("open");
+  renderTwFeeds();
+  switchTwTab('home');
+};
+
+// Sekme Değiştirme (Ana Sayfa / Profil)
+window.switchTwTab = function(tabName) {
+  const homeView = document.getElementById("twHomeView");
+  const profileView = document.getElementById("twProfileView");
+  
+  if (tabName === 'home') {
+    homeView.style.display = "flex";
+    profileView.style.display = "none";
+  } else if (tabName === 'profile') {
+    homeView.style.display = "none";
+    profileView.style.display = "flex";
+  }
+}
+
+// Yan Menü Açma / Kapatma
+window.openTwSidebar = function() {
+  document.getElementById("twSidebar").classList.add("active");
+  document.getElementById("twSidebarOverlay").classList.add("active");
+}
+
+window.closeTwSidebar = function() {
+  document.getElementById("twSidebar").classList.remove("active");
+  document.getElementById("twSidebarOverlay").classList.remove("active");
+}
+
+window.openTwProfileTab = function() {
+  switchTwTab('profile');
+}
+
+
+window.closeTwDetail = function() {
+  document.getElementById("twDetailView").classList.remove("active");
 }
   </script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
