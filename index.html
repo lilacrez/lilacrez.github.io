@@ -1852,6 +1852,10 @@
   font-size: 13px;
   text-align: center;
 }
+    #igStoryVUsername {
+  color: #ffffff !important;
+  font-weight: 600;
+}
     /* =================================================
    INSTAGRAM ARAYÜZÜ (DARK MODE)
 ================================================= */
@@ -2817,7 +2821,7 @@
           <strong style="font-size:13px;" id="igStoryVUsername">user</strong>
           <span style="font-size:12px; color:#ccc;" id="igStoryVTime">3 sa</span>
         </div>
-        <span style="font-size:22px; cursor:pointer; padding:0 6px;" onclick="closeIgStory()">✕</span>
+        <span style="font-size:22px; cursor:pointer; padding:0 6px;" onclick="closeIgStory()">✕<<span style="font-size:22px; cursor:pointer; padding:0 6px; color:#fff;" onclick="closeIgStory(event)">✕</span>/span>
       </div>
     </div>
 
@@ -4171,290 +4175,10 @@ window.openTikTok = function() {
   }
 };
 
-const igUsers = {
-  thv: {
-    username: "thv",
-    name: "taehyung",
-    avatar: "icarusletterboxd.jpg",
-    postsCount: "14",
-    followers: "1.594",
-    following: "143",
-    bio: "",
-    isOwn: true,
-    stories: [
-      { img: "https://lilacrez.github.io/indir%20(24).jpg", time: "3 sa", caption: "hayatta bir şey bile başaramasaydık biz" },
-      { img: "https://lilacrez.github.io/indir%20(50).jpg", time: "2 sa", caption: "gece 3 mesaisi" }
-    ],
-    grid: [
-      "https://lilacrez.github.io/indir%20(24).jpg",
-      "https://lilacrez.github.io/indir%20(50).jpg",
-      "https://lilacrez.github.io/fotoonyedi.jpg",
-      "https://lilacrez.github.io/fotoyirmiyedi.jpg",
-      "https://lilacrez.github.io/fotosekiz.jpg",
-      "https://lilacrez.github.io/fotouc.jpg"
-    ]
-  },
-  mnijgguk: {
-    username: "mnijgguk",
-    name: "odette",
-    avatar: "odetteletterboxd.jpg",
-    postsCount: "9",
-    followers: "2.110",
-    following: "98",
-    bio: "🩰 breakdown a little",
-    isOwn: false,
-    stories: [
-      { img: "https://lilacrez.github.io/fotoyirmialti.jpg", time: "1 sa", caption: "gece provası bitti" },
-      { img: "https://lilacrez.github.io/fotodort.jpg", time: "45 dk", caption: "ayak parmaklarım acıyor" }
-    ],
-    grid: [
-      "https://lilacrez.github.io/fotoyirmialti.jpg",
-      "https://lilacrez.github.io/fotodort.jpg",
-      "https://lilacrez.github.io/fotoonuc.jpg",
-      "https://lilacrez.github.io/fotoondokuz.jpg",
-      "https://lilacrez.github.io/fotobir.jpg",
-      "https://lilacrez.github.io/weeknd.jpg"
-    ]
-  },
-  parkjimim: {
-    username: "parkjimim",
-    name: "jimin",
-    avatar: "rin.jpg",
-    postsCount: "21",
-    followers: "1.840",
-    following: "210",
-    bio: "seoul",
-    isOwn: false,
-    stories: [
-      { img: "https://lilacrez.github.io/fotomotor.jpg", time: "4 sa", caption: "saçlar yeni değil üç aydır böyle" }
-    ],
-    grid: [
-      "https://lilacrez.github.io/fotomotor.jpg",
-      "https://lilacrez.github.io/fotoiki.jpg",
-      "https://lilacrez.github.io/fotoyirmibes.jpg",
-      "https://lilacrez.github.io/fotoonbir.jpg",
-      "https://lilacrez.github.io/fotoyedi.jpg",
-      "https://lilacrez.github.io/fotoyirmibir.jpg"
-    ]
-  },
-  agustd: {
-    username: "agustd",
-    name: "yoongi",
-    avatar: "yoongi.jpg",
-    postsCount: "7",
-    followers: "3.420",
-    following: "41",
-    bio: "studio",
-    isOwn: false,
-    stories: [
-      { img: "https://lilacrez.github.io/fotoyirmisekiz.jpg", time: "6 sa", caption: "köprü çıkışı" }
-    ],
-    grid: [
-      "https://lilacrez.github.io/fotoyirmisekiz.jpg",
-      "https://lilacrez.github.io/fotoyirmidokuz.jpg",
-      "https://lilacrez.github.io/fotoyirmiiki.jpg",
-      "https://lilacrez.github.io/fotoon.jpg",
-      "https://lilacrez.github.io/fotoonalti.jpg",
-      "https://lilacrez.github.io/fotoyirmiuc.jpg"
-    ]
-  },
-  uarmyhope: {
-    username: "uarmyhope",
-    name: "hoseok",
-    avatar: "hoseok.jpg",
-    postsCount: "18",
-    followers: "2.950",
-    following: "180",
-    bio: "hope on the street",
-    isOwn: false,
-    stories: [
-      { img: "https://lilacrez.github.io/fotoyirmi.jpg", time: "8 sa", caption: "gece sürüşü" }
-    ],
-    grid: [
-      "https://lilacrez.github.io/fotoyirmi.jpg",
-      "https://lilacrez.github.io/fotoondort.jpg",
-      "https://lilacrez.github.io/fotodokuz.jpg",
-      "https://lilacrez.github.io/fotooniki.jpg",
-      "https://lilacrez.github.io/indir.jpg",
-      "https://lilacrez.github.io/indir%20(25).jpg"
-    ]
-  }
-};
-
-const igPosts = [
-  {
-    id: 1,
-    user: "parkjimim",
-    image: "https://lilacrez.github.io/fotomotor.jpg",
-    likes: 412,
-    liked: false,
-    caption: "☺️",
-    comments: [
-      { user: "thv", text: "yakıyosun kardesim benim saclar yeni mi", time: "22 sa", reply: { user: "parkjimim", text: "@thv üç aydır böyle taehyung", time: "21 sa" } }
-    ]
-  },
-  {
-    id: 2,
-    user: "mnijgguk",
-    image: "https://lilacrez.github.io/fotoyirmialti.jpg",
-    likes: 689,
-    liked: true,
-    caption: "breakdown a little",
-    comments: [
-      { user: "thv", text: "balerin", time: "2 sa" }
-    ]
-  },
-  {
-    id: 3,
-    user: "agustd",
-    image: "https://lilacrez.github.io/fotoyirmisekiz.jpg",
-    likes: 530,
-    liked: false,
-    caption: "gece vardiyası",
-    comments: []
-  },
-  {
-    id: 4,
-    user: "uarmyhope",
-    image: "https://lilacrez.github.io/fotoyirmi.jpg",
-    likes: 495,
-    liked: false,
-    caption: "sokaklar boş",
-    comments: []
-  },
-  {
-    id: 5,
-    user: "mnijgguk",
-    image: "https://lilacrez.github.io/fotodort.jpg",
-    likes: 720,
-    liked: false,
-    caption: "prova sonrası",
-    comments: []
-  },
-  {
-    id: 6,
-    user: "parkjimim",
-    image: "https://lilacrez.github.io/fotoiki.jpg",
-    likes: 388,
-    liked: false,
-    caption: "akşamüstü",
-    comments: []
-  },
-  {
-    id: 7,
-    user: "agustd",
-    image: "https://lilacrez.github.io/fotoyirmidokuz.jpg",
-    likes: 610,
-    liked: false,
-    caption: "...",
-    comments: []
-  },
-  {
-    id: 8,
-    user: "uarmyhope",
-    image: "https://lilacrez.github.io/fotoondort.jpg",
-    likes: 441,
-    liked: false,
-    caption: "ritim",
-    comments: []
-  },
-  {
-    id: 9,
-    user: "mnijgguk",
-    image: "https://lilacrez.github.io/fotoonuc.jpg",
-    likes: 815,
-    liked: false,
-    caption: "aynı sahne",
-    comments: []
-  },
-  {
-    id: 10,
-    user: "parkjimim",
-    image: "https://lilacrez.github.io/fotoyirmibes.jpg",
-    likes: 350,
-    liked: false,
-    caption: "soğuk hava",
-    comments: []
-  },
-  {
-    id: 11,
-    user: "agustd",
-    image: "https://lilacrez.github.io/fotoyirmiiki.jpg",
-    likes: 590,
-    liked: false,
-    caption: "sabaha karşı",
-    comments: []
-  },
-  {
-    id: 12,
-    user: "uarmyhope",
-    image: "https://lilacrez.github.io/fotodokuz.jpg",
-    likes: 502,
-    liked: false,
-    caption: "yol",
-    comments: []
-  }
-];
-
-const igExplorePosts = [
-  "https://lilacrez.github.io/indir%20(37).jpg",
-  "https://lilacrez.github.io/indir%20(36).jpg",
-  "https://lilacrez.github.io/indir%20(34).jpg",
-  "https://lilacrez.github.io/indir%20(32).jpg",
-  "https://lilacrez.github.io/indir%20(27).jpg",
-  "https://lilacrez.github.io/indir%20(18).jpg"
-];
-
-const igDmChats = [
-  {
-    user: "mnijgguk",
-    lastMsg: "hikayene yanıt verdi",
-    time: "14 dk",
-    messages: [
-      { sender: "them", text: "o fotoğrafı ne zaman çektin" },
-      { sender: "me", text: "dün gece bowling çıkışında" }
-    ]
-  },
-  {
-    user: "parkjimim",
-    lastMsg: "yakıyosun",
-    time: "2 sa",
-    messages: [
-      { sender: "them", text: "bu akşam garaja geçecek misin" },
-      { sender: "me", text: "birazdan çıkıyorum" }
-    ]
-  },
-  {
-    user: "agustd",
-    lastMsg: "tamamdır",
-    time: "1 g",
-    messages: [
-      { sender: "me", text: "parçaları bıraktım" },
-      { sender: "them", text: "tamamdır" }
-    ]
-  }
-];
-
-let currentIgPostId = null;
-let currentIgDmUser = null;
-
-// Hikaye Kontrol Değişkenleri
+// HİKAYE YÖNETİMİ (Tamamen Manuel & Çarpı Düzeltilmiş)
 let currentStoryUserKeys = Object.keys(igUsers);
 let activeStoryUserIndex = 0;
 let activeStoryIndex = 0;
-let storyTimer = null;
-
-window.openInstagram = function() {
-  document.querySelectorAll(".app-window").forEach(app => {
-    app.classList.remove("open", "active");
-  });
-  document.getElementById("instagramApp").classList.add("open");
-  renderIgStories();
-  renderIgFeed();
-  renderIgExplore();
-  renderIgDmList();
-  openIgProfile("thv");
-};
 
 function renderIgStories() {
   const bar = document.getElementById("igStoriesBar");
@@ -4474,7 +4198,6 @@ function renderIgStories() {
   });
 }
 
-// Hikaye Görüntüleyiciyi Başlat
 window.startStoryViewer = function(userIndex, storyIndex) {
   activeStoryUserIndex = userIndex;
   activeStoryIndex = storyIndex;
@@ -4486,63 +4209,42 @@ window.startStoryViewer = function(userIndex, storyIndex) {
   const currentStory = u.stories[activeStoryIndex];
 
   document.getElementById("igStoryVAvatar").style.backgroundImage = `url('${u.avatar}')`;
-  document.getElementById("igStoryVUsername").innerText = u.username;
+  const nameEl = document.getElementById("igStoryVUsername");
+  nameEl.innerText = u.username;
+  nameEl.style.color = "#ffffff";
+  
   document.getElementById("igStoryVTime").innerText = currentStory.time;
   document.getElementById("igStoryVImg").src = currentStory.img;
   document.getElementById("igStoryVCaption").innerText = currentStory.caption || "";
 
-  // Yuvarlak PP'ye tıklayınca o kişinin profilini aç
-  document.getElementById("igStoryUserTrigger").onclick = function() {
+  // Yuvarlak PP'ye veya isme tıklayınca profili aç
+  document.getElementById("igStoryUserTrigger").onclick = function(e) {
+    e.stopPropagation();
     closeIgStory();
     openIgProfile(userKey);
     switchIgTab("igProfileView");
   };
 
   document.getElementById("igStoryViewer").classList.add("active");
-
-  // İlerleme çubuğunu ve otomatik geçişi başlat (5 saniye)
-  resetStoryProgress();
-  if (storyTimer) clearTimeout(storyTimer);
-  storyTimer = setTimeout(() => {
-    nextStory();
-  }, 5000);
 };
 
-function resetStoryProgress() {
-  const fill = document.querySelector(".ig-story-progress-fill");
-  if (!fill) return;
-  fill.style.transition = "none";
-  fill.style.width = "0%";
-  setTimeout(() => {
-    fill.style.transition = "width 5s linear";
-    fill.style.width = "100%";
-  }, 50);
-}
-
 window.nextStory = function() {
-  if (storyTimer) clearTimeout(storyTimer);
   const userKey = currentStoryUserKeys[activeStoryUserIndex];
   const u = igUsers[userKey];
 
   if (activeStoryIndex < u.stories.length - 1) {
-    // Aynı kişinin sonraki hikayesi
     startStoryViewer(activeStoryUserIndex, activeStoryIndex + 1);
   } else if (activeStoryUserIndex < currentStoryUserKeys.length - 1) {
-    // Sonraki kişinin ilk hikayesi
     startStoryViewer(activeStoryUserIndex + 1, 0);
   } else {
-    // Tüm hikayeler bitti, kapat
     closeIgStory();
   }
 };
 
 window.prevStory = function() {
-  if (storyTimer) clearTimeout(storyTimer);
   if (activeStoryIndex > 0) {
-    // Aynı kişinin önceki hikayesi
     startStoryViewer(activeStoryUserIndex, activeStoryIndex - 1);
   } else if (activeStoryUserIndex > 0) {
-    // Önceki kişinin son hikayesi
     const prevUserKey = currentStoryUserKeys[activeStoryUserIndex - 1];
     const prevUser = igUsers[prevUserKey];
     startStoryViewer(activeStoryUserIndex - 1, prevUser.stories.length - 1);
@@ -4552,249 +4254,28 @@ window.prevStory = function() {
 };
 
 window.closeIgStory = function(e) {
-  if (e) {
-    e.stopPropagation(); // Tıklamanın arkadaki ekrana geçip story atlamasını engeller
-  }
-  if (storyTimer) clearTimeout(storyTimer);
+  if (e) e.stopPropagation();
   document.getElementById("igStoryViewer").classList.remove("active");
-  
-  
-  const homeNavBtn = document.querySelector(".ig-bottom-nav .ig-nav-btn");
-  switchIgTab("igHomeView", homeNavBtn);
 };
 
-
-document.getElementById("igStoryViewer").addEventListener("click", function(e) {
+// Hikaye alanına tıklama yönetimi (Sol taraf: Önceki, Sağ taraf: Sonraki)
+document.getElementById("igStoryViewer").onclick = function(e) {
   
   if (
     e.target.closest("#igStoryUserTrigger") || 
     e.target.closest(".ig-story-footer") || 
-    e.target.innerText.includes("✕") ||
-    e.target.getAttribute("onclick")?.includes("closeIgStory")
+    e.target.textContent.includes("✕")
   ) {
     return;
   }
 
   const rect = this.getBoundingClientRect();
-  const clickX = e.clientX - rect.left; // Telefon ekranının içindeki gerçek tıklama konumu
+  const clickX = e.clientX - rect.left;
 
   if (clickX < rect.width / 2) {
     prevStory();
   } else {
     nextStory();
-  }
-});
-
-function renderIgFeed() {
-  const feed = document.getElementById("igFeedContainer");
-  feed.innerHTML = "";
-  igPosts.forEach(post => {
-    const u = igUsers[post.user];
-    const heartFill = post.liked ? "#ff3040" : "none";
-    const heartStroke = post.liked ? "#ff3040" : "#ffffff";
-
-    feed.innerHTML += `
-      <div class="ig-post">
-        <div class="ig-post-header">
-          <div class="ig-post-user" onclick="openIgProfile('${post.user}'); switchIgTab('igProfileView');">
-            <div class="ig-post-avatar" style="background-image:url('${u.avatar}');"></div>
-            <span class="ig-post-username">${u.username}</span>
-          </div>
-          <span style="color:#fff; font-weight:bold;">•••</span>
-        </div>
-        <img class="ig-post-img" src="${post.image}" alt="" ondblclick="toggleIgLike(${post.id})">
-        <div class="ig-post-actions">
-          <div class="ig-post-left-icons">
-            <div class="ig-icon-btn" onclick="toggleIgLike(${post.id})">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="${heartFill}" stroke="${heartStroke}" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-            </div>
-            <div class="ig-icon-btn" onclick="openIgComments(${post.id})">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            </div>
-            <div class="ig-icon-btn">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            </div>
-          </div>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-        </div>
-        <div class="ig-post-likes">${post.likes} beğenme</div>
-        <div class="ig-post-caption"><strong>${u.username}</strong>${post.caption}</div>
-        <div class="ig-view-comments" onclick="openIgComments(${post.id})">
-          ${post.comments.length > 0 ? post.comments.length + ' yorumun tümünü gör' : 'Yorum ekle...'}
-        </div>
-      </div>
-    `;
-  });
-}
-
-window.toggleIgLike = function(postId) {
-  const p = igPosts.find(x => x.id === postId);
-  if (!p) return;
-  p.liked = !p.liked;
-  p.likes += p.liked ? 1 : -1;
-  renderIgFeed();
-};
-
-window.openIgComments = function(postId) {
-  currentIgPostId = postId;
-  const post = igPosts.find(x => x.id === postId);
-  const owner = igUsers[post.user];
-  const list = document.getElementById("igCommentsList");
-
-  list.innerHTML = `
-    <div class="ig-comment-row" style="border-bottom:0.5px solid #222; padding-bottom:12px;">
-      <div class="ig-comment-av" style="background-image:url('${owner.avatar}');"></div>
-      <div class="ig-comment-body">
-        <div class="ig-comment-meta"><strong>${owner.username}</strong>20 Kasım</div>
-        <div>${post.caption}</div>
-      </div>
-    </div>
-  `;
-
-  post.comments.forEach(c => {
-    const cu = igUsers[c.user] || igUsers.thv;
-    let replyHtml = "";
-    if (c.reply) {
-      const ru = igUsers[c.reply.user] || igUsers.parkjimim;
-      replyHtml = `
-        <div class="ig-comment-reply-indent">
-          <div class="ig-comment-av" style="width:24px; height:24px; background-image:url('${ru.avatar}');"></div>
-          <div class="ig-comment-body">
-            <div class="ig-comment-meta"><strong>${ru.username}</strong>${c.reply.time}</div>
-            <div>${c.reply.text}</div>
-          </div>
-        </div>
-      `;
-    }
-    list.innerHTML += `
-      <div>
-        <div class="ig-comment-row">
-          <div class="ig-comment-av" style="background-image:url('${cu.avatar}');"></div>
-          <div class="ig-comment-body">
-            <div class="ig-comment-meta"><strong>${cu.username}</strong>${c.time}</div>
-            <div>${c.text}</div>
-          </div>
-        </div>
-        ${replyHtml}
-      </div>
-    `;
-  });
-
-  document.getElementById("igCommentsModal").classList.add("active");
-};
-
-window.closeIgComments = function() {
-  document.getElementById("igCommentsModal").classList.remove("active");
-};
-
-window.addIgComment = function() {
-  const inp = document.getElementById("igNewCommentInput");
-  const txt = inp.value.trim();
-  if (!txt || !currentIgPostId) return;
-  const post = igPosts.find(x => x.id === currentIgPostId);
-  post.comments.push({ user: "thv", text: txt, time: "Şimdi" });
-  inp.value = "";
-  openIgComments(currentIgPostId);
-  renderIgFeed();
-};
-
-window.openIgProfile = function(username) {
-  const u = igUsers[username];
-  if (!u) return;
-
-  document.getElementById("igProfHeaderUser").innerText = u.username;
-  document.getElementById("igProfAvatar").style.backgroundImage = `url('${u.avatar}')`;
-  document.getElementById("igProfPostsCount").innerText = u.postsCount;
-  document.getElementById("igProfFollowers").innerText = u.followers;
-  document.getElementById("igProfFollowing").innerText = u.following;
-  document.getElementById("igProfName").innerText = u.name;
-  document.getElementById("igProfBioText").innerText = u.bio;
-
-  const backBtn = document.getElementById("igProfBackBtn");
-  const btns = document.getElementById("igProfButtons");
-  if (u.isOwn) {
-    backBtn.style.display = "none";
-    btns.innerHTML = `<div class="ig-gray-btn">Profili düzenle</div><div class="ig-gray-btn">Profili paylaş</div>`;
-  } else {
-    backBtn.style.display = "inline";
-    btns.innerHTML = `<div class="ig-gray-btn">Takiptesin</div><div class="ig-gray-btn" onclick="openIgDmChat('${u.username}')">Mesaj</div>`;
-  }
-
-  const grid = document.getElementById("igProfGrid");
-  grid.innerHTML = "";
-  u.grid.forEach(imgUrl => {
-    grid.innerHTML += `<div class="ig-grid-cell" style="background-image:url('${imgUrl}');"></div>`;
-  });
-};
-
-function renderIgExplore() {
-  const grid = document.getElementById("igExploreGrid");
-  grid.innerHTML = "";
-  igExplorePosts.forEach(url => {
-    grid.innerHTML += `<div class="ig-grid-cell" style="background-image:url('${url}');"></div>`;
-  });
-}
-
-function renderIgDmList() {
-  const list = document.getElementById("igDmList");
-  list.innerHTML = "";
-  igDmChats.forEach(chat => {
-    const u = igUsers[chat.user];
-    list.innerHTML += `
-      <div class="ig-dm-item" onclick="openIgDmChat('${chat.user}')">
-        <div class="ig-post-avatar" style="width:46px; height:46px; background-image:url('${u.avatar}');"></div>
-        <div style="flex:1;">
-          <div style="font-size:13.5px; font-weight:600;">${u.username}</div>
-          <div style="font-size:12px; color:#8e8e8e;">${chat.lastMsg} · ${chat.time}</div>
-        </div>
-      </div>
-    `;
-  });
-}
-
-window.openIgDmChat = function(username) {
-  currentIgDmUser = username;
-  switchIgTab("igDmView");
-  const u = igUsers[username];
-  let chat = igDmChats.find(c => c.user === username);
-  if (!chat) {
-    chat = { user: username, lastMsg: "", time: "Şimdi", messages: [] };
-    igDmChats.unshift(chat);
-  }
-  document.getElementById("igDmChatAvatar").style.backgroundImage = `url('${u.avatar}')`;
-  document.getElementById("igDmChatUser").innerText = u.username;
-
-  const box = document.getElementById("igDmMessages");
-  box.innerHTML = "";
-  chat.messages.forEach(m => {
-    const align = m.sender === "me" ? "align-self:flex-end; background:#3797f0;" : "align-self:flex-start; background:#262626;";
-    box.innerHTML += `<div style="${align} padding:8px 12px; border-radius:16px; font-size:12.5px; max-width:75%;">${m.text}</div>`;
-  });
-  document.getElementById("igDmChatBox").classList.add("active");
-};
-
-window.closeIgDmChat = function() {
-  document.getElementById("igDmChatBox").classList.remove("active");
-  renderIgDmList();
-};
-
-window.sendIgDm = function() {
-  const inp = document.getElementById("igDmInput");
-  const txt = inp.value.trim();
-  if (!txt || !currentIgDmUser) return;
-  const chat = igDmChats.find(c => c.user === currentIgDmUser);
-  chat.messages.push({ sender: "me", text: txt });
-  chat.lastMsg = txt;
-  inp.value = "";
-  openIgDmChat(currentIgDmUser);
-};
-
-window.switchIgTab = function(viewId, btnEl) {
-  document.querySelectorAll(".ig-view").forEach(v => v.classList.remove("active"));
-  document.getElementById(viewId).classList.add("active");
-  if (btnEl) {
-    document.querySelectorAll(".ig-nav-btn").forEach(b => b.classList.remove("active"));
-    btnEl.classList.add("active");
   }
 };
   </script>
