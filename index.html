@@ -4551,25 +4551,37 @@ window.prevStory = function() {
   }
 };
 
-window.closeIgStory = function() {
+window.closeIgStory = function(e) {
+  if (e) {
+    e.stopPropagation(); // Tıklamanın arkadaki ekrana geçip story atlamasını engeller
+  }
   if (storyTimer) clearTimeout(storyTimer);
   document.getElementById("igStoryViewer").classList.remove("active");
+  
+  
+  const homeNavBtn = document.querySelector(".ig-bottom-nav .ig-nav-btn");
+  switchIgTab("igHomeView", homeNavBtn);
 };
 
-// Hikaye ekranına tıklama yönü (Sol taraf: önceki, Sağ taraf: sonraki)
-document.addEventListener("click", function(e) {
-  const viewer = document.getElementById("igStoryViewer");
-  if (viewer && viewer.classList.contains("active")) {
-    // Eğer çarpı butonuna veya kullanıcı adına basıldıysa karışma
-    if (e.target.closest("#igStoryUserTrigger") || e.target.getAttribute("onclick")?.includes("closeIgStory")) {
-      return;
-    }
-    const screenWidth = window.innerWidth;
-    if (e.clientX < screenWidth / 2) {
-      prevStory();
-    } else {
-      nextStory();
-    }
+
+document.getElementById("igStoryViewer").addEventListener("click", function(e) {
+  
+  if (
+    e.target.closest("#igStoryUserTrigger") || 
+    e.target.closest(".ig-story-footer") || 
+    e.target.innerText.includes("✕") ||
+    e.target.getAttribute("onclick")?.includes("closeIgStory")
+  ) {
+    return;
+  }
+
+  const rect = this.getBoundingClientRect();
+  const clickX = e.clientX - rect.left; // Telefon ekranının içindeki gerçek tıklama konumu
+
+  if (clickX < rect.width / 2) {
+    prevStory();
+  } else {
+    nextStory();
   }
 });
 
