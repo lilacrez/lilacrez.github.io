@@ -4170,11 +4170,7 @@ window.openTikTok = function() {
     renderTikTokFeed();
   }
 };
-    // =================================================
-// INSTAGRAM VERİTABANI VE İŞLEVLERİ
-// =================================================
 
-// 1. KULLANICILAR (Ana Hesap: thv + 4 Farklı Kullanıcı)
 const igUsers = {
   thv: {
     username: "thv",
@@ -4185,11 +4181,10 @@ const igUsers = {
     following: "143",
     bio: "",
     isOwn: true,
-    story: {
-      img: "https://lilacrez.github.io/indir%20(24).jpg",
-      time: "3 sa",
-      caption: "hayatta bir şey bile başaramasaydık biz"
-    },
+    stories: [
+      { img: "https://lilacrez.github.io/indir%20(24).jpg", time: "3 sa", caption: "hayatta bir şey bile başaramasaydık biz" },
+      { img: "https://lilacrez.github.io/indir%20(50).jpg", time: "2 sa", caption: "gece 3 mesaisi" }
+    ],
     grid: [
       "https://lilacrez.github.io/indir%20(24).jpg",
       "https://lilacrez.github.io/indir%20(50).jpg",
@@ -4208,11 +4203,10 @@ const igUsers = {
     following: "98",
     bio: "🩰 breakdown a little",
     isOwn: false,
-    story: {
-      img: "https://lilacrez.github.io/fotoyirmialti.jpg",
-      time: "1 sa",
-      caption: "gece provası bitti"
-    },
+    stories: [
+      { img: "https://lilacrez.github.io/fotoyirmialti.jpg", time: "1 sa", caption: "gece provası bitti" },
+      { img: "https://lilacrez.github.io/fotodort.jpg", time: "45 dk", caption: "ayak parmaklarım acıyor" }
+    ],
     grid: [
       "https://lilacrez.github.io/fotoyirmialti.jpg",
       "https://lilacrez.github.io/fotodort.jpg",
@@ -4231,11 +4225,9 @@ const igUsers = {
     following: "210",
     bio: "seoul",
     isOwn: false,
-    story: {
-      img: "https://lilacrez.github.io/fotomotor.jpg",
-      time: "4 sa",
-      caption: "saçlar yeni değil üç aydır böyle"
-    },
+    stories: [
+      { img: "https://lilacrez.github.io/fotomotor.jpg", time: "4 sa", caption: "saçlar yeni değil üç aydır böyle" }
+    ],
     grid: [
       "https://lilacrez.github.io/fotomotor.jpg",
       "https://lilacrez.github.io/fotoiki.jpg",
@@ -4254,11 +4246,9 @@ const igUsers = {
     following: "41",
     bio: "studio",
     isOwn: false,
-    story: {
-      img: "https://lilacrez.github.io/fotoyirmisekiz.jpg",
-      time: "6 sa",
-      caption: "köprü çıkışı"
-    },
+    stories: [
+      { img: "https://lilacrez.github.io/fotoyirmisekiz.jpg", time: "6 sa", caption: "köprü çıkışı" }
+    ],
     grid: [
       "https://lilacrez.github.io/fotoyirmisekiz.jpg",
       "https://lilacrez.github.io/fotoyirmidokuz.jpg",
@@ -4277,11 +4267,9 @@ const igUsers = {
     following: "180",
     bio: "hope on the street",
     isOwn: false,
-    story: {
-      img: "https://lilacrez.github.io/fotoyirmi.jpg",
-      time: "8 sa",
-      caption: "gece sürüşü"
-    },
+    stories: [
+      { img: "https://lilacrez.github.io/fotoyirmi.jpg", time: "8 sa", caption: "gece sürüşü" }
+    ],
     grid: [
       "https://lilacrez.github.io/fotoyirmi.jpg",
       "https://lilacrez.github.io/fotoondort.jpg",
@@ -4293,7 +4281,6 @@ const igUsers = {
   }
 };
 
-// 2. ANA AKIŞ GÖNDERİLERİ (4 Kullanıcının 12 Gönderisi)
 const igPosts = [
   {
     id: 1,
@@ -4409,7 +4396,6 @@ const igPosts = [
   }
 ];
 
-// 3. ARA / KEŞFET KISMI İÇİN 6 POST
 const igExplorePosts = [
   "https://lilacrez.github.io/indir%20(37).jpg",
   "https://lilacrez.github.io/indir%20(36).jpg",
@@ -4419,7 +4405,6 @@ const igExplorePosts = [
   "https://lilacrez.github.io/indir%20(18).jpg"
 ];
 
-// 4. INSTAGRAM DM LİSTESİ
 const igDmChats = [
   {
     user: "mnijgguk",
@@ -4453,6 +4438,12 @@ const igDmChats = [
 let currentIgPostId = null;
 let currentIgDmUser = null;
 
+// Hikaye Kontrol Değişkenleri
+let currentStoryUserKeys = Object.keys(igUsers);
+let activeStoryUserIndex = 0;
+let activeStoryIndex = 0;
+let storyTimer = null;
+
 window.openInstagram = function() {
   document.querySelectorAll(".app-window").forEach(app => {
     app.classList.remove("open", "active");
@@ -4465,16 +4456,15 @@ window.openInstagram = function() {
   openIgProfile("thv");
 };
 
-// Hikayeleri Çiz
 function renderIgStories() {
   const bar = document.getElementById("igStoriesBar");
   bar.innerHTML = "";
-  Object.keys(igUsers).forEach(key => {
+  currentStoryUserKeys.forEach((key, index) => {
     const u = igUsers[key];
     const ringClass = u.isOwn ? "ig-story-ring own" : "ig-story-ring";
     const label = u.isOwn ? "Hikâyen" : u.username;
     bar.innerHTML += `
-      <div class="ig-story-item" onclick="openIgStory('${key}')">
+      <div class="ig-story-item" onclick="startStoryViewer(${index}, 0)">
         <div class="${ringClass}">
           <div class="ig-story-avatar" style="background-image:url('${u.avatar}');"></div>
         </div>
@@ -4484,32 +4474,105 @@ function renderIgStories() {
   });
 }
 
-// Hikaye Aç & Yuvarlak PP'ye Basınca Profile Git
-window.openIgStory = function(username) {
-  const u = igUsers[username];
-  if (!u || !u.story) return;
+// Hikaye Görüntüleyiciyi Başlat
+window.startStoryViewer = function(userIndex, storyIndex) {
+  activeStoryUserIndex = userIndex;
+  activeStoryIndex = storyIndex;
+  
+  const userKey = currentStoryUserKeys[activeStoryUserIndex];
+  const u = igUsers[userKey];
+  if (!u || !u.stories || !u.stories[activeStoryIndex]) return;
+
+  const currentStory = u.stories[activeStoryIndex];
 
   document.getElementById("igStoryVAvatar").style.backgroundImage = `url('${u.avatar}')`;
   document.getElementById("igStoryVUsername").innerText = u.username;
-  document.getElementById("igStoryVTime").innerText = u.story.time;
-  document.getElementById("igStoryVImg").src = u.story.img;
-  document.getElementById("igStoryVCaption").innerText = u.story.caption;
+  document.getElementById("igStoryVTime").innerText = currentStory.time;
+  document.getElementById("igStoryVImg").src = currentStory.img;
+  document.getElementById("igStoryVCaption").innerText = currentStory.caption || "";
 
-  // Yuvarlak PP'ye veya isme tıklayınca o kullanıcının profilini aç
+  // Yuvarlak PP'ye tıklayınca o kişinin profilini aç
   document.getElementById("igStoryUserTrigger").onclick = function() {
     closeIgStory();
-    openIgProfile(username);
+    openIgProfile(userKey);
     switchIgTab("igProfileView");
   };
 
   document.getElementById("igStoryViewer").classList.add("active");
+
+  // İlerleme çubuğunu ve otomatik geçişi başlat (5 saniye)
+  resetStoryProgress();
+  if (storyTimer) clearTimeout(storyTimer);
+  storyTimer = setTimeout(() => {
+    nextStory();
+  }, 5000);
+};
+
+function resetStoryProgress() {
+  const fill = document.querySelector(".ig-story-progress-fill");
+  if (!fill) return;
+  fill.style.transition = "none";
+  fill.style.width = "0%";
+  setTimeout(() => {
+    fill.style.transition = "width 5s linear";
+    fill.style.width = "100%";
+  }, 50);
+}
+
+window.nextStory = function() {
+  if (storyTimer) clearTimeout(storyTimer);
+  const userKey = currentStoryUserKeys[activeStoryUserIndex];
+  const u = igUsers[userKey];
+
+  if (activeStoryIndex < u.stories.length - 1) {
+    // Aynı kişinin sonraki hikayesi
+    startStoryViewer(activeStoryUserIndex, activeStoryIndex + 1);
+  } else if (activeStoryUserIndex < currentStoryUserKeys.length - 1) {
+    // Sonraki kişinin ilk hikayesi
+    startStoryViewer(activeStoryUserIndex + 1, 0);
+  } else {
+    // Tüm hikayeler bitti, kapat
+    closeIgStory();
+  }
+};
+
+window.prevStory = function() {
+  if (storyTimer) clearTimeout(storyTimer);
+  if (activeStoryIndex > 0) {
+    // Aynı kişinin önceki hikayesi
+    startStoryViewer(activeStoryUserIndex, activeStoryIndex - 1);
+  } else if (activeStoryUserIndex > 0) {
+    // Önceki kişinin son hikayesi
+    const prevUserKey = currentStoryUserKeys[activeStoryUserIndex - 1];
+    const prevUser = igUsers[prevUserKey];
+    startStoryViewer(activeStoryUserIndex - 1, prevUser.stories.length - 1);
+  } else {
+    startStoryViewer(0, 0);
+  }
 };
 
 window.closeIgStory = function() {
+  if (storyTimer) clearTimeout(storyTimer);
   document.getElementById("igStoryViewer").classList.remove("active");
 };
 
-// Ana Akışı Çiz (12 Gönderi)
+// Hikaye ekranına tıklama yönü (Sol taraf: önceki, Sağ taraf: sonraki)
+document.addEventListener("click", function(e) {
+  const viewer = document.getElementById("igStoryViewer");
+  if (viewer && viewer.classList.contains("active")) {
+    // Eğer çarpı butonuna veya kullanıcı adına basıldıysa karışma
+    if (e.target.closest("#igStoryUserTrigger") || e.target.getAttribute("onclick")?.includes("closeIgStory")) {
+      return;
+    }
+    const screenWidth = window.innerWidth;
+    if (e.clientX < screenWidth / 2) {
+      prevStory();
+    } else {
+      nextStory();
+    }
+  }
+});
+
 function renderIgFeed() {
   const feed = document.getElementById("igFeedContainer");
   feed.innerHTML = "";
@@ -4560,7 +4623,6 @@ window.toggleIgLike = function(postId) {
   renderIgFeed();
 };
 
-// Yorumlar Ekranı
 window.openIgComments = function(postId) {
   currentIgPostId = postId;
   const post = igPosts.find(x => x.id === postId);
@@ -4624,7 +4686,6 @@ window.addIgComment = function() {
   renderIgFeed();
 };
 
-// Profil Açma (Takipçi/Takip Tıklanamaz)
 window.openIgProfile = function(username) {
   const u = igUsers[username];
   if (!u) return;
@@ -4637,7 +4698,6 @@ window.openIgProfile = function(username) {
   document.getElementById("igProfName").innerText = u.name;
   document.getElementById("igProfBioText").innerText = u.bio;
 
-  // Kendi hesabımız değilse geri dön oku çıksın ve butonlar Takip Ediliyor olsun
   const backBtn = document.getElementById("igProfBackBtn");
   const btns = document.getElementById("igProfButtons");
   if (u.isOwn) {
@@ -4655,7 +4715,6 @@ window.openIgProfile = function(username) {
   });
 };
 
-// Keşfet (6 Post)
 function renderIgExplore() {
   const grid = document.getElementById("igExploreGrid");
   grid.innerHTML = "";
@@ -4664,7 +4723,6 @@ function renderIgExplore() {
   });
 }
 
-// DM Listesi ve Sohbet
 function renderIgDmList() {
   const list = document.getElementById("igDmList");
   list.innerHTML = "";
@@ -4719,7 +4777,6 @@ window.sendIgDm = function() {
   openIgDmChat(currentIgDmUser);
 };
 
-// Alt Sekme Geçişi
 window.switchIgTab = function(viewId, btnEl) {
   document.querySelectorAll(".ig-view").forEach(v => v.classList.remove("active"));
   document.getElementById(viewId).classList.add("active");
