@@ -2819,40 +2819,161 @@
   justify-content: flex-start;
   padding-left: 30px;
 }
-    /* Harita Özel SVG İkonlu Pinler */
-.maps-custom-pin {
-  position: absolute;
-  transform: translate(-50%, -100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  cursor: pointer;
-  z-index: 10;
-  transition: transform 0.2s;
-}
-.maps-custom-pin:hover { transform: translate(-50%, -100%) scale(1.1); }
+    /* =================================================
+     MAPS (HARİTA) UYGULAMASI
+  ================================================= */
+  .maps-app {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    z-index: 248;
+    display: flex;
+    flex-direction: column;
+    border-radius: 32px;
+    overflow: hidden;
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.35s;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .maps-app.open {
+    transform: translateY(0);
+    visibility: visible;
+  }
 
-.maps-pin-pill {
-  background: rgba(20, 20, 20, 0.85);
-  backdrop-filter: blur(10px);
-  color: #fff;
-  padding: 6px 12px;
-  border-radius: 16px;
-  font-size: 11.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  border: 0.5px solid rgba(255,255,255,0.2);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+  .maps-viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: url('817192294931377981.jpg') center/cover no-repeat;
+    cursor: grab;
+    touch-action: none;
+  }
+  .maps-viewport:active { cursor: grabbing; }
 
-.maps-pin-pill svg {
-  width: 15px;
-  height: 15px;
-  fill: currentColor;
-}
+  .maps-canvas {
+    position: absolute;
+    width: 1600px;
+    height: 1600px;
+    top: -400px;
+    left: -400px;
+    background: url('817192294931377981.jpg') center/cover no-repeat;
+    transition: transform 0.05s ease-out;
+  }
+
+  .maps-top-bar {
+    position: absolute;
+    top: 45px;
+    left: 16px;
+    right: 16px;
+    z-index: 20;
+    display: flex;
+    gap: 10px;
+  }
+  .maps-search-box {
+    flex: 1;
+    height: 44px;
+    background: rgba(30, 30, 30, 0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+    color: #fff;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    border: 0.5px solid rgba(255,255,255,0.15);
+  }
+  .maps-search-box input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    width: 100%;
+  }
+
+  .maps-icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(30, 30, 30, 0.85);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    flex-shrink: 0;
+  }
+
+  .maps-right-controls {
+    position: absolute;
+    right: 16px;
+    bottom: 100px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .maps-ctrl-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(30, 30, 30, 0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  /* Harita Özel SVG İkonlu Pinler */
+  .maps-custom-pin {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.2s;
+  }
+  .maps-custom-pin:hover { transform: translate(-50%, -100%) scale(1.1); }
+
+  .maps-pin-pill {
+    background: rgba(20, 20, 20, 0.85);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 0.5px solid rgba(255,255,255,0.2);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .maps-pin-pill svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+  }
   </style>
   
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
