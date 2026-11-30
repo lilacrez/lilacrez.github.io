@@ -1852,7 +1852,295 @@
   font-size: 13px;
   text-align: center;
 }
+    /* =================================================
+   INSTAGRAM ARAYÜZÜ (DARK MODE)
+================================================= */
+.instagram-app, .instagram-app * { box-sizing: border-box; }
+
+.instagram-app {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  color: #ffffff;
+  z-index: 235;
+  display: flex;
+  flex-direction: column;
+  border-radius: 32px;
+  overflow: hidden;
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.35s;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.instagram-app.open {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+/* Sekme Görünümleri */
+.ig-view {
+  flex: 1;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  padding-top: 32px;
+}
+.ig-view.active { display: flex; }
+
+/* Üst Header */
+.ig-header {
+  height: 44px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.5px solid #1a1a1a;
+  flex-shrink: 0;
+}
+
+.ig-logo-text {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #fff;
+}
+
+.ig-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 15px;
+}
+.ig-scroll-area::-webkit-scrollbar { display: none; }
+
+/* Hikayeler Çubuğu */
+.ig-stories-bar {
+  display: flex;
+  gap: 12px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-bottom: 0.5px solid #1a1a1a;
+}
+.ig-stories-bar::-webkit-scrollbar { display: none; }
+
+.ig-story-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 64px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.ig-story-ring {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+.ig-story-ring.own { background: #262626; }
+
+.ig-story-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #000;
+  background-size: cover;
+  background-position: center;
+  background-color: #222;
+}
+
+.ig-story-name {
+  font-size: 11px;
+  color: #e0e0e0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 64px;
+}
+
+/* Gönderi Kartları */
+.ig-post { margin-bottom: 14px; border-bottom: 0.5px solid #121212; padding-bottom: 10px; }
+.ig-post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+}
+.ig-post-user { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+.ig-post-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background-size: cover; background-position: center; background-color: #222;
+}
+.ig-post-username { font-size: 13px; font-weight: 600; color: #fff; }
+.ig-post-img {
+  width: 100%;
+  aspect-ratio: 4 / 4.5;
+  object-fit: cover;
+  background-color: #111;
+  display: block;
+}
+.ig-post-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px 6px;
+}
+.ig-post-left-icons { display: flex; gap: 14px; align-items: center; }
+.ig-icon-btn { cursor: pointer; display: flex; align-items: center; color: #fff; }
+.ig-post-likes { font-size: 12.5px; font-weight: 600; padding: 0 12px 4px; }
+.ig-post-caption { font-size: 12.5px; padding: 0 12px 4px; line-height: 1.35; color: #f1f1f1; }
+.ig-post-caption strong { margin-right: 5px; }
+.ig-view-comments { font-size: 12px; color: #8e8e8e; padding: 0 12px; cursor: pointer; }
+
+/* Alt Navigasyon Çubuğu */
+.ig-bottom-nav {
+  height: 54px;
+  background-color: #000;
+  border-top: 0.5px solid #1f1f1f;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding-bottom: 12px;
+  flex-shrink: 0;
+}
+.ig-nav-btn { color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.ig-nav-btn.disabled { opacity: 0.45; cursor: default; }
+.ig-nav-profile-pic {
+  width: 24px; height: 24px; border-radius: 50%;
+  background-size: cover; background-position: center; border: 1.5px solid transparent;
+}
+.ig-nav-btn.active .ig-nav-profile-pic { border-color: #fff; }
+
+/* Profil Sayfası */
+.ig-profile-top { padding: 14px 14px 10px; }
+.ig-profile-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.ig-profile-big-avatar {
+  width: 74px; height: 74px; border-radius: 50%;
+  background-size: cover; background-position: center; border: 1px solid #333;
+}
+.ig-profile-stats { display: flex; gap: 20px; text-align: center; padding-right: 10px; }
+.ig-stat-box strong { display: block; font-size: 15px; font-weight: 700; color: #fff; }
+.ig-stat-box span { font-size: 11.5px; color: #ccc; }
+.ig-profile-bio { font-size: 12.5px; line-height: 1.4; margin-bottom: 12px; }
+.ig-profile-bio strong { display: block; font-size: 13px; margin-bottom: 2px; }
+.ig-profile-btns { display: flex; gap: 6px; margin-bottom: 14px; }
+.ig-gray-btn {
+  flex: 1; background: #262626; color: #fff; border: none;
+  border-radius: 7px; padding: 6px 0; font-size: 12px; font-weight: 600; text-align: center;
+}
+.ig-grid-tabs {
+  display: flex; border-top: 0.5px solid #222; border-bottom: 0.5px solid #222;
+}
+.ig-grid-tab {
+  flex: 1; padding: 9px 0; display: flex; justify-content: center; color: #777;
+}
+.ig-grid-tab.active { color: #fff; border-bottom: 1.5px solid #fff; }
+.ig-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.ig-grid-cell {
+  aspect-ratio: 1 / 1.15;
+  background-size: cover;
+  background-position: center;
+  background-color: #161616;
+}
+
+/* Tam Ekran Hikaye Görüntüleyici */
+.ig-story-viewer {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  z-index: 260;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 36px 12px 24px;
+}
+.ig-story-viewer.active { display: flex; }
+.ig-story-progress {
+  height: 2.5px; background: rgba(255,255,255,0.3); border-radius: 2px; overflow: hidden; margin-bottom: 10px;
+}
+.ig-story-progress-fill { height: 100%; width: 100%; background: #fff; }
+.ig-story-v-header {
+  display: flex; justify-content: space-between; align-items: center; z-index: 10;
+}
+.ig-story-v-user { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.ig-story-v-avatar {
+  width: 32px; height: 32px; border-radius: 50%; background-size: cover; background-position: center; border: 1px solid #fff;
+}
+.ig-story-v-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 0.92;
+}
+.ig-story-caption-overlay {
+  position: relative; z-index: 10; text-align: center; font-size: 13.5px;
+  font-weight: 500; text-shadow: 0 1px 6px rgba(0,0,0,0.9); margin-bottom: 14px; padding: 0 10px;
+}
+.ig-story-footer {
+  position: relative; z-index: 10; display: flex; align-items: center; gap: 10px;
+}
+.ig-story-reply {
+  flex: 1; border: 1px solid rgba(255,255,255,0.5); border-radius: 20px;
+  padding: 8px 14px; font-size: 12px; color: #eee; background: rgba(0,0,0,0.3);
+}
+
+/* Yorumlar Penceresi (Bottom Sheet) */
+.ig-comments-modal {
+  position: absolute;
+  inset: 0;
+  background: #121212;
+  z-index: 255;
+  display: flex;
+  flex-direction: column;
+  padding-top: 34px;
+  transform: translateY(100%);
+  transition: transform 0.28s ease;
+}
+.ig-comments-modal.active { transform: translateY(0); }
+.ig-comments-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; border-bottom: 0.5px solid #262626; font-size: 14px; font-weight: 600;
+}
+.ig-comments-list { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 14px; }
+.ig-comment-row { display: flex; gap: 10px; align-items: flex-start; }
+.ig-comment-av { width: 30px; height: 30px; border-radius: 50%; background-size: cover; background-position: center; flex-shrink: 0; }
+.ig-comment-body { flex: 1; font-size: 12.5px; line-height: 1.35; }
+.ig-comment-meta { font-size: 11px; color: #8e8e8e; margin-bottom: 2px; }
+.ig-comment-meta strong { color: #fff; margin-right: 5px; }
+.ig-comment-reply-indent { margin-left: 38px; display: flex; gap: 8px; margin-top: 8px; }
+.ig-comment-input-box {
+  padding: 10px 12px 22px; border-top: 0.5px solid #262626; display: flex; align-items: center; gap: 10px; background: #000;
+}
+.ig-comment-input {
+  flex: 1; background: #1c1c1e; border: none; border-radius: 18px; padding: 8px 12px; color: #fff; font-size: 12px; outline: none;
+}
+
+/* Keşfet (Ara) ve DM */
+.ig-search-box {
+  margin: 8px 12px; background: #262626; border-radius: 10px; padding: 7px 12px;
+  display: flex; align-items: center; gap: 8px; color: #8e8e8e; font-size: 13px;
+}
+.ig-dm-item {
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px; cursor: pointer;
+}
+.ig-dm-item:active { background: #141414; }
+.ig-dm-chat-box {
+  position: absolute; inset: 0; background: #000; z-index: 250; display: none; flex-direction: column; padding-top: 34px;
+}
+.ig-dm-chat-box.active { display: flex; }
   </style>
+  
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body>
@@ -2385,6 +2673,182 @@
   </div>
 
 </div>
+           <!-- INSTAGRAM UYGULAMASI -->
+<div class="instagram-app app-window" id="instagramApp">
+
+  <!-- 1. ANA AKIŞ SEKMESİ -->
+  <div class="ig-view active" id="igHomeView">
+    <div class="ig-header">
+      <span class="ig-logo-text">Instagram</span>
+      <div style="display:flex; gap:14px; align-items:center;">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+    </div>
+
+    <div class="ig-scroll-area">
+      <!-- Hikayeler -->
+      <div class="ig-stories-bar" id="igStoriesBar"></div>
+      <!-- Gönderiler -->
+      <div id="igFeedContainer"></div>
+    </div>
+  </div>
+
+  <!-- 2. DM (MESAJLAR) SEKMESİ -->
+  <div class="ig-view" id="igDmView">
+    <div class="ig-header">
+      <span style="font-weight:700; font-size:16px;">thv</span>
+      <span style="font-size:12px; color:#8e8e8e;">Mesajlar</span>
+    </div>
+    <div class="ig-search-box">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Ara</span>
+    </div>
+    <div class="ig-scroll-area" id="igDmList"></div>
+
+    <!-- DM Sohbet İçi -->
+    <div class="ig-dm-chat-box" id="igDmChatBox">
+      <div class="ig-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:22px; cursor:pointer;" onclick="closeIgDmChat()">‹</span>
+          <div class="ig-post-avatar" id="igDmChatAvatar"></div>
+          <strong style="font-size:13.5px;" id="igDmChatUser">user</strong>
+        </div>
+      </div>
+      <div class="ig-scroll-area" id="igDmMessages" style="padding:12px; display:flex; flex-direction:column; gap:8px;"></div>
+      <div class="ig-comment-input-box">
+        <input type="text" class="ig-comment-input" id="igDmInput" placeholder="Mesaj yaz..." onkeypress="if(event.key==='Enter') sendIgDm()">
+        <span style="color:#0095f6; font-size:12.5px; font-weight:600; cursor:pointer;" onclick="sendIgDm()">Gönder</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. ARA / KEŞFET SEKMESİ (6 POST) -->
+  <div class="ig-view" id="igExploreView">
+    <div class="ig-search-box" style="margin-top:6px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Ara</span>
+    </div>
+    <div class="ig-scroll-area">
+      <div class="ig-photo-grid" id="igExploreGrid"></div>
+    </div>
+  </div>
+
+  <!-- 4. PROFİL SEKMESİ (ANA HESAP VE DİĞER KULLANICILAR) -->
+  <div class="ig-view" id="igProfileView">
+    <div class="ig-header">
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span id="igProfBackBtn" style="font-size:22px; cursor:pointer; display:none;" onclick="openIgProfile('thv')">‹</span>
+        <strong style="font-size:16px;" id="igProfHeaderUser">thv</strong>
+      </div>
+      <div style="display:flex; gap:14px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </div>
+    </div>
+
+    <div class="ig-scroll-area">
+      <div class="ig-profile-top">
+        <div class="ig-profile-row">
+          <div class="ig-profile-big-avatar" id="igProfAvatar"></div>
+          <div class="ig-profile-stats">
+            <div class="ig-stat-box"><strong id="igProfPostsCount">14</strong><span>gönderi</span></div>
+            <div class="ig-stat-box"><strong id="igProfFollowers">1.594</strong><span>takipçi</span></div>
+            <div class="ig-stat-box"><strong id="igProfFollowing">143</strong><span>takip</span></div>
+          </div>
+        </div>
+        <div class="ig-profile-bio">
+          <strong id="igProfName">taehyung</strong>
+          <span id="igProfBioText"></span>
+        </div>
+        <div class="ig-profile-btns" id="igProfButtons">
+          <div class="ig-gray-btn">Profili düzenle</div>
+          <div class="ig-gray-btn">Profili paylaş</div>
+        </div>
+      </div>
+
+      <div class="ig-grid-tabs">
+        <div class="ig-grid-tab active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
+        <div class="ig-grid-tab">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+        </div>
+        <div class="ig-grid-tab">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+      </div>
+
+      <div class="ig-photo-grid" id="igProfGrid"></div>
+    </div>
+  </div>
+
+  <!-- ALT MENÜ ÇUBUĞU -->
+  <div class="ig-bottom-nav">
+    <!-- Ana Sayfa -->
+    <div class="ig-nav-btn active" onclick="switchIgTab('igHomeView', this)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    </div>
+    <!-- Reels (Tıklanamaz) -->
+    <div class="ig-nav-btn disabled">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+    </div>
+    <!-- DM -->
+    <div class="ig-nav-btn" onclick="switchIgTab('igDmView', this)">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </div>
+    <!-- Ara / Keşfet -->
+    <div class="ig-nav-btn" onclick="switchIgTab('igExploreView', this)">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </div>
+    <!-- Profil -->
+    <div class="ig-nav-btn" onclick="openIgProfile('thv'); switchIgTab('igProfileView', this)">
+      <div class="ig-nav-profile-pic" style="background-image: url('icarusletterboxd.jpg');"></div>
+    </div>
+  </div>
+
+  <!-- HİKAYE GÖRÜNTÜLEYİCİ OVERLAY -->
+  <div class="ig-story-viewer" id="igStoryViewer">
+    <div>
+      <div class="ig-story-progress"><div class="ig-story-progress-fill"></div></div>
+      <div class="ig-story-v-header">
+        <!-- Yuvarlak PP'ye Basınca Profil Açılır -->
+        <div class="ig-story-v-user" id="igStoryUserTrigger">
+          <div class="ig-story-v-avatar" id="igStoryVAvatar"></div>
+          <strong style="font-size:13px;" id="igStoryVUsername">user</strong>
+          <span style="font-size:12px; color:#ccc;" id="igStoryVTime">3 sa</span>
+        </div>
+        <span style="font-size:22px; cursor:pointer; padding:0 6px;" onclick="closeIgStory()">✕</span>
+      </div>
+    </div>
+
+    <img class="ig-story-v-img" id="igStoryVImg" src="" alt="">
+
+    <div>
+      <div class="ig-story-caption-overlay" id="igStoryVCaption"></div>
+      <div class="ig-story-footer">
+        <div class="ig-story-reply">Mesaj gönder...</div>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- YORUMLAR PENCERESİ -->
+  <div class="ig-comments-modal" id="igCommentsModal">
+    <div class="ig-comments-header">
+      <span style="font-size:20px; cursor:pointer;" onclick="closeIgComments()">‹</span>
+      <span>Yorumlar</span>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </div>
+    <div class="ig-comments-list" id="igCommentsList"></div>
+    <div class="ig-comment-input-box">
+      <div class="ig-comment-av" style="background-image: url('icarusletterboxd.jpg');"></div>
+      <input type="text" class="ig-comment-input" id="igNewCommentInput" placeholder="Yorum ekle..." onkeypress="if(event.key==='Enter') addIgComment()">
+      <span style="color:#0095f6; font-size:12.5px; font-weight:600; cursor:pointer;" onclick="addIgComment()">Paylaş</span>
+    </div>
+  </div>
+
+</div> 
               <!-- Ana Ekrana Dönüş Çubuğu (Home Bar) -->
 <div class="home-bar-container" id="homeBar">
     <div class="home-bar"></div>
@@ -2514,6 +2978,7 @@ container.innerHTML = '<div class="grupo">' +
   globalState.apps.map(app => {
     let clickEvent = '';
     if (app.nombre === 'Letterboxd') clickEvent = 'onclick="openLetterboxd()"';
+    else if (app.nombre === 'Instagram') clickEvent = 'onclick="openInstagram()"';
     else if (app.nombre === 'Notes') clickEvent = 'onclick="openNotes()"';
     else if (app.nombre === 'TikTok') clickEvent = 'onclick="openTikTok()"';
 
@@ -2741,6 +3206,7 @@ container.innerHTML = '<div class="grupo">' +
   document.getElementById("letterboxdApp").classList.remove("open");
   document.getElementById("notesApp").classList.remove("open");
   document.getElementById("noteEditor").classList.remove("active");
+  document.getElementById("instagramApp")?.classList.remove("open");
 };
 
 window.closeLetterboxd = function() {
@@ -3702,6 +4168,564 @@ window.openTikTok = function() {
   if (tiktokApp) {
     tiktokApp.classList.add("open");
     renderTikTokFeed();
+  }
+};
+    // =================================================
+// INSTAGRAM VERİTABANI VE İŞLEVLERİ
+// =================================================
+
+// 1. KULLANICILAR (Ana Hesap: thv + 4 Farklı Kullanıcı)
+const igUsers = {
+  thv: {
+    username: "thv",
+    name: "taehyung",
+    avatar: "icarusletterboxd.jpg",
+    postsCount: "14",
+    followers: "1.594",
+    following: "143",
+    bio: "",
+    isOwn: true,
+    story: {
+      img: "https://lilacrez.github.io/indir%20(24).jpg",
+      time: "3 sa",
+      caption: "hayatta bir şey bile başaramasaydık biz"
+    },
+    grid: [
+      "https://lilacrez.github.io/indir%20(24).jpg",
+      "https://lilacrez.github.io/indir%20(50).jpg",
+      "https://lilacrez.github.io/fotoonyedi.jpg",
+      "https://lilacrez.github.io/fotoyirmiyedi.jpg",
+      "https://lilacrez.github.io/fotosekiz.jpg",
+      "https://lilacrez.github.io/fotouc.jpg"
+    ]
+  },
+  mnijgguk: {
+    username: "mnijgguk",
+    name: "odette",
+    avatar: "odetteletterboxd.jpg",
+    postsCount: "9",
+    followers: "2.110",
+    following: "98",
+    bio: "🩰 breakdown a little",
+    isOwn: false,
+    story: {
+      img: "https://lilacrez.github.io/fotoyirmialti.jpg",
+      time: "1 sa",
+      caption: "gece provası bitti"
+    },
+    grid: [
+      "https://lilacrez.github.io/fotoyirmialti.jpg",
+      "https://lilacrez.github.io/fotodort.jpg",
+      "https://lilacrez.github.io/fotoonuc.jpg",
+      "https://lilacrez.github.io/fotoondokuz.jpg",
+      "https://lilacrez.github.io/fotobir.jpg",
+      "https://lilacrez.github.io/weeknd.jpg"
+    ]
+  },
+  parkjimim: {
+    username: "parkjimim",
+    name: "jimin",
+    avatar: "rin.jpg",
+    postsCount: "21",
+    followers: "1.840",
+    following: "210",
+    bio: "seoul",
+    isOwn: false,
+    story: {
+      img: "https://lilacrez.github.io/fotomotor.jpg",
+      time: "4 sa",
+      caption: "saçlar yeni değil üç aydır böyle"
+    },
+    grid: [
+      "https://lilacrez.github.io/fotomotor.jpg",
+      "https://lilacrez.github.io/fotoiki.jpg",
+      "https://lilacrez.github.io/fotoyirmibes.jpg",
+      "https://lilacrez.github.io/fotoonbir.jpg",
+      "https://lilacrez.github.io/fotoyedi.jpg",
+      "https://lilacrez.github.io/fotoyirmibir.jpg"
+    ]
+  },
+  agustd: {
+    username: "agustd",
+    name: "yoongi",
+    avatar: "yoongi.jpg",
+    postsCount: "7",
+    followers: "3.420",
+    following: "41",
+    bio: "studio",
+    isOwn: false,
+    story: {
+      img: "https://lilacrez.github.io/fotoyirmisekiz.jpg",
+      time: "6 sa",
+      caption: "köprü çıkışı"
+    },
+    grid: [
+      "https://lilacrez.github.io/fotoyirmisekiz.jpg",
+      "https://lilacrez.github.io/fotoyirmidokuz.jpg",
+      "https://lilacrez.github.io/fotoyirmiiki.jpg",
+      "https://lilacrez.github.io/fotoon.jpg",
+      "https://lilacrez.github.io/fotoonalti.jpg",
+      "https://lilacrez.github.io/fotoyirmiuc.jpg"
+    ]
+  },
+  uarmyhope: {
+    username: "uarmyhope",
+    name: "hoseok",
+    avatar: "hoseok.jpg",
+    postsCount: "18",
+    followers: "2.950",
+    following: "180",
+    bio: "hope on the street",
+    isOwn: false,
+    story: {
+      img: "https://lilacrez.github.io/fotoyirmi.jpg",
+      time: "8 sa",
+      caption: "gece sürüşü"
+    },
+    grid: [
+      "https://lilacrez.github.io/fotoyirmi.jpg",
+      "https://lilacrez.github.io/fotoondort.jpg",
+      "https://lilacrez.github.io/fotodokuz.jpg",
+      "https://lilacrez.github.io/fotooniki.jpg",
+      "https://lilacrez.github.io/indir.jpg",
+      "https://lilacrez.github.io/indir%20(25).jpg"
+    ]
+  }
+};
+
+// 2. ANA AKIŞ GÖNDERİLERİ (4 Kullanıcının 12 Gönderisi)
+const igPosts = [
+  {
+    id: 1,
+    user: "parkjimim",
+    image: "https://lilacrez.github.io/fotomotor.jpg",
+    likes: 412,
+    liked: false,
+    caption: "☺️",
+    comments: [
+      { user: "thv", text: "yakıyosun kardesim benim saclar yeni mi", time: "22 sa", reply: { user: "parkjimim", text: "@thv üç aydır böyle taehyung", time: "21 sa" } }
+    ]
+  },
+  {
+    id: 2,
+    user: "mnijgguk",
+    image: "https://lilacrez.github.io/fotoyirmialti.jpg",
+    likes: 689,
+    liked: true,
+    caption: "breakdown a little",
+    comments: [
+      { user: "thv", text: "balerin", time: "2 sa" }
+    ]
+  },
+  {
+    id: 3,
+    user: "agustd",
+    image: "https://lilacrez.github.io/fotoyirmisekiz.jpg",
+    likes: 530,
+    liked: false,
+    caption: "gece vardiyası",
+    comments: []
+  },
+  {
+    id: 4,
+    user: "uarmyhope",
+    image: "https://lilacrez.github.io/fotoyirmi.jpg",
+    likes: 495,
+    liked: false,
+    caption: "sokaklar boş",
+    comments: []
+  },
+  {
+    id: 5,
+    user: "mnijgguk",
+    image: "https://lilacrez.github.io/fotodort.jpg",
+    likes: 720,
+    liked: false,
+    caption: "prova sonrası",
+    comments: []
+  },
+  {
+    id: 6,
+    user: "parkjimim",
+    image: "https://lilacrez.github.io/fotoiki.jpg",
+    likes: 388,
+    liked: false,
+    caption: "akşamüstü",
+    comments: []
+  },
+  {
+    id: 7,
+    user: "agustd",
+    image: "https://lilacrez.github.io/fotoyirmidokuz.jpg",
+    likes: 610,
+    liked: false,
+    caption: "...",
+    comments: []
+  },
+  {
+    id: 8,
+    user: "uarmyhope",
+    image: "https://lilacrez.github.io/fotoondort.jpg",
+    likes: 441,
+    liked: false,
+    caption: "ritim",
+    comments: []
+  },
+  {
+    id: 9,
+    user: "mnijgguk",
+    image: "https://lilacrez.github.io/fotoonuc.jpg",
+    likes: 815,
+    liked: false,
+    caption: "aynı sahne",
+    comments: []
+  },
+  {
+    id: 10,
+    user: "parkjimim",
+    image: "https://lilacrez.github.io/fotoyirmibes.jpg",
+    likes: 350,
+    liked: false,
+    caption: "soğuk hava",
+    comments: []
+  },
+  {
+    id: 11,
+    user: "agustd",
+    image: "https://lilacrez.github.io/fotoyirmiiki.jpg",
+    likes: 590,
+    liked: false,
+    caption: "sabaha karşı",
+    comments: []
+  },
+  {
+    id: 12,
+    user: "uarmyhope",
+    image: "https://lilacrez.github.io/fotodokuz.jpg",
+    likes: 502,
+    liked: false,
+    caption: "yol",
+    comments: []
+  }
+];
+
+// 3. ARA / KEŞFET KISMI İÇİN 6 POST
+const igExplorePosts = [
+  "https://lilacrez.github.io/indir%20(37).jpg",
+  "https://lilacrez.github.io/indir%20(36).jpg",
+  "https://lilacrez.github.io/indir%20(34).jpg",
+  "https://lilacrez.github.io/indir%20(32).jpg",
+  "https://lilacrez.github.io/indir%20(27).jpg",
+  "https://lilacrez.github.io/indir%20(18).jpg"
+];
+
+// 4. INSTAGRAM DM LİSTESİ
+const igDmChats = [
+  {
+    user: "mnijgguk",
+    lastMsg: "hikayene yanıt verdi",
+    time: "14 dk",
+    messages: [
+      { sender: "them", text: "o fotoğrafı ne zaman çektin" },
+      { sender: "me", text: "dün gece bowling çıkışında" }
+    ]
+  },
+  {
+    user: "parkjimim",
+    lastMsg: "yakıyosun",
+    time: "2 sa",
+    messages: [
+      { sender: "them", text: "bu akşam garaja geçecek misin" },
+      { sender: "me", text: "birazdan çıkıyorum" }
+    ]
+  },
+  {
+    user: "agustd",
+    lastMsg: "tamamdır",
+    time: "1 g",
+    messages: [
+      { sender: "me", text: "parçaları bıraktım" },
+      { sender: "them", text: "tamamdır" }
+    ]
+  }
+];
+
+let currentIgPostId = null;
+let currentIgDmUser = null;
+
+window.openInstagram = function() {
+  document.querySelectorAll(".app-window").forEach(app => {
+    app.classList.remove("open", "active");
+  });
+  document.getElementById("instagramApp").classList.add("open");
+  renderIgStories();
+  renderIgFeed();
+  renderIgExplore();
+  renderIgDmList();
+  openIgProfile("thv");
+};
+
+// Hikayeleri Çiz
+function renderIgStories() {
+  const bar = document.getElementById("igStoriesBar");
+  bar.innerHTML = "";
+  Object.keys(igUsers).forEach(key => {
+    const u = igUsers[key];
+    const ringClass = u.isOwn ? "ig-story-ring own" : "ig-story-ring";
+    const label = u.isOwn ? "Hikâyen" : u.username;
+    bar.innerHTML += `
+      <div class="ig-story-item" onclick="openIgStory('${key}')">
+        <div class="${ringClass}">
+          <div class="ig-story-avatar" style="background-image:url('${u.avatar}');"></div>
+        </div>
+        <span class="ig-story-name">${label}</span>
+      </div>
+    `;
+  });
+}
+
+// Hikaye Aç & Yuvarlak PP'ye Basınca Profile Git
+window.openIgStory = function(username) {
+  const u = igUsers[username];
+  if (!u || !u.story) return;
+
+  document.getElementById("igStoryVAvatar").style.backgroundImage = `url('${u.avatar}')`;
+  document.getElementById("igStoryVUsername").innerText = u.username;
+  document.getElementById("igStoryVTime").innerText = u.story.time;
+  document.getElementById("igStoryVImg").src = u.story.img;
+  document.getElementById("igStoryVCaption").innerText = u.story.caption;
+
+  // Yuvarlak PP'ye veya isme tıklayınca o kullanıcının profilini aç
+  document.getElementById("igStoryUserTrigger").onclick = function() {
+    closeIgStory();
+    openIgProfile(username);
+    switchIgTab("igProfileView");
+  };
+
+  document.getElementById("igStoryViewer").classList.add("active");
+};
+
+window.closeIgStory = function() {
+  document.getElementById("igStoryViewer").classList.remove("active");
+};
+
+// Ana Akışı Çiz (12 Gönderi)
+function renderIgFeed() {
+  const feed = document.getElementById("igFeedContainer");
+  feed.innerHTML = "";
+  igPosts.forEach(post => {
+    const u = igUsers[post.user];
+    const heartFill = post.liked ? "#ff3040" : "none";
+    const heartStroke = post.liked ? "#ff3040" : "#ffffff";
+
+    feed.innerHTML += `
+      <div class="ig-post">
+        <div class="ig-post-header">
+          <div class="ig-post-user" onclick="openIgProfile('${post.user}'); switchIgTab('igProfileView');">
+            <div class="ig-post-avatar" style="background-image:url('${u.avatar}');"></div>
+            <span class="ig-post-username">${u.username}</span>
+          </div>
+          <span style="color:#fff; font-weight:bold;">•••</span>
+        </div>
+        <img class="ig-post-img" src="${post.image}" alt="" ondblclick="toggleIgLike(${post.id})">
+        <div class="ig-post-actions">
+          <div class="ig-post-left-icons">
+            <div class="ig-icon-btn" onclick="toggleIgLike(${post.id})">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="${heartFill}" stroke="${heartStroke}" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div class="ig-icon-btn" onclick="openIgComments(${post.id})">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div class="ig-icon-btn">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </div>
+          </div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="ig-post-likes">${post.likes} beğenme</div>
+        <div class="ig-post-caption"><strong>${u.username}</strong>${post.caption}</div>
+        <div class="ig-view-comments" onclick="openIgComments(${post.id})">
+          ${post.comments.length > 0 ? post.comments.length + ' yorumun tümünü gör' : 'Yorum ekle...'}
+        </div>
+      </div>
+    `;
+  });
+}
+
+window.toggleIgLike = function(postId) {
+  const p = igPosts.find(x => x.id === postId);
+  if (!p) return;
+  p.liked = !p.liked;
+  p.likes += p.liked ? 1 : -1;
+  renderIgFeed();
+};
+
+// Yorumlar Ekranı
+window.openIgComments = function(postId) {
+  currentIgPostId = postId;
+  const post = igPosts.find(x => x.id === postId);
+  const owner = igUsers[post.user];
+  const list = document.getElementById("igCommentsList");
+
+  list.innerHTML = `
+    <div class="ig-comment-row" style="border-bottom:0.5px solid #222; padding-bottom:12px;">
+      <div class="ig-comment-av" style="background-image:url('${owner.avatar}');"></div>
+      <div class="ig-comment-body">
+        <div class="ig-comment-meta"><strong>${owner.username}</strong>20 Kasım</div>
+        <div>${post.caption}</div>
+      </div>
+    </div>
+  `;
+
+  post.comments.forEach(c => {
+    const cu = igUsers[c.user] || igUsers.thv;
+    let replyHtml = "";
+    if (c.reply) {
+      const ru = igUsers[c.reply.user] || igUsers.parkjimim;
+      replyHtml = `
+        <div class="ig-comment-reply-indent">
+          <div class="ig-comment-av" style="width:24px; height:24px; background-image:url('${ru.avatar}');"></div>
+          <div class="ig-comment-body">
+            <div class="ig-comment-meta"><strong>${ru.username}</strong>${c.reply.time}</div>
+            <div>${c.reply.text}</div>
+          </div>
+        </div>
+      `;
+    }
+    list.innerHTML += `
+      <div>
+        <div class="ig-comment-row">
+          <div class="ig-comment-av" style="background-image:url('${cu.avatar}');"></div>
+          <div class="ig-comment-body">
+            <div class="ig-comment-meta"><strong>${cu.username}</strong>${c.time}</div>
+            <div>${c.text}</div>
+          </div>
+        </div>
+        ${replyHtml}
+      </div>
+    `;
+  });
+
+  document.getElementById("igCommentsModal").classList.add("active");
+};
+
+window.closeIgComments = function() {
+  document.getElementById("igCommentsModal").classList.remove("active");
+};
+
+window.addIgComment = function() {
+  const inp = document.getElementById("igNewCommentInput");
+  const txt = inp.value.trim();
+  if (!txt || !currentIgPostId) return;
+  const post = igPosts.find(x => x.id === currentIgPostId);
+  post.comments.push({ user: "thv", text: txt, time: "Şimdi" });
+  inp.value = "";
+  openIgComments(currentIgPostId);
+  renderIgFeed();
+};
+
+// Profil Açma (Takipçi/Takip Tıklanamaz)
+window.openIgProfile = function(username) {
+  const u = igUsers[username];
+  if (!u) return;
+
+  document.getElementById("igProfHeaderUser").innerText = u.username;
+  document.getElementById("igProfAvatar").style.backgroundImage = `url('${u.avatar}')`;
+  document.getElementById("igProfPostsCount").innerText = u.postsCount;
+  document.getElementById("igProfFollowers").innerText = u.followers;
+  document.getElementById("igProfFollowing").innerText = u.following;
+  document.getElementById("igProfName").innerText = u.name;
+  document.getElementById("igProfBioText").innerText = u.bio;
+
+  // Kendi hesabımız değilse geri dön oku çıksın ve butonlar Takip Ediliyor olsun
+  const backBtn = document.getElementById("igProfBackBtn");
+  const btns = document.getElementById("igProfButtons");
+  if (u.isOwn) {
+    backBtn.style.display = "none";
+    btns.innerHTML = `<div class="ig-gray-btn">Profili düzenle</div><div class="ig-gray-btn">Profili paylaş</div>`;
+  } else {
+    backBtn.style.display = "inline";
+    btns.innerHTML = `<div class="ig-gray-btn">Takiptesin</div><div class="ig-gray-btn" onclick="openIgDmChat('${u.username}')">Mesaj</div>`;
+  }
+
+  const grid = document.getElementById("igProfGrid");
+  grid.innerHTML = "";
+  u.grid.forEach(imgUrl => {
+    grid.innerHTML += `<div class="ig-grid-cell" style="background-image:url('${imgUrl}');"></div>`;
+  });
+};
+
+// Keşfet (6 Post)
+function renderIgExplore() {
+  const grid = document.getElementById("igExploreGrid");
+  grid.innerHTML = "";
+  igExplorePosts.forEach(url => {
+    grid.innerHTML += `<div class="ig-grid-cell" style="background-image:url('${url}');"></div>`;
+  });
+}
+
+// DM Listesi ve Sohbet
+function renderIgDmList() {
+  const list = document.getElementById("igDmList");
+  list.innerHTML = "";
+  igDmChats.forEach(chat => {
+    const u = igUsers[chat.user];
+    list.innerHTML += `
+      <div class="ig-dm-item" onclick="openIgDmChat('${chat.user}')">
+        <div class="ig-post-avatar" style="width:46px; height:46px; background-image:url('${u.avatar}');"></div>
+        <div style="flex:1;">
+          <div style="font-size:13.5px; font-weight:600;">${u.username}</div>
+          <div style="font-size:12px; color:#8e8e8e;">${chat.lastMsg} · ${chat.time}</div>
+        </div>
+      </div>
+    `;
+  });
+}
+
+window.openIgDmChat = function(username) {
+  currentIgDmUser = username;
+  switchIgTab("igDmView");
+  const u = igUsers[username];
+  let chat = igDmChats.find(c => c.user === username);
+  if (!chat) {
+    chat = { user: username, lastMsg: "", time: "Şimdi", messages: [] };
+    igDmChats.unshift(chat);
+  }
+  document.getElementById("igDmChatAvatar").style.backgroundImage = `url('${u.avatar}')`;
+  document.getElementById("igDmChatUser").innerText = u.username;
+
+  const box = document.getElementById("igDmMessages");
+  box.innerHTML = "";
+  chat.messages.forEach(m => {
+    const align = m.sender === "me" ? "align-self:flex-end; background:#3797f0;" : "align-self:flex-start; background:#262626;";
+    box.innerHTML += `<div style="${align} padding:8px 12px; border-radius:16px; font-size:12.5px; max-width:75%;">${m.text}</div>`;
+  });
+  document.getElementById("igDmChatBox").classList.add("active");
+};
+
+window.closeIgDmChat = function() {
+  document.getElementById("igDmChatBox").classList.remove("active");
+  renderIgDmList();
+};
+
+window.sendIgDm = function() {
+  const inp = document.getElementById("igDmInput");
+  const txt = inp.value.trim();
+  if (!txt || !currentIgDmUser) return;
+  const chat = igDmChats.find(c => c.user === currentIgDmUser);
+  chat.messages.push({ sender: "me", text: txt });
+  chat.lastMsg = txt;
+  inp.value = "";
+  openIgDmChat(currentIgDmUser);
+};
+
+// Alt Sekme Geçişi
+window.switchIgTab = function(viewId, btnEl) {
+  document.querySelectorAll(".ig-view").forEach(v => v.classList.remove("active"));
+  document.getElementById(viewId).classList.add("active");
+  if (btnEl) {
+    document.querySelectorAll(".ig-nav-btn").forEach(b => b.classList.remove("active"));
+    btnEl.classList.add("active");
   }
 };
   </script>
