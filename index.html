@@ -1979,47 +1979,47 @@
 
 /* Hikaye Görüntüleyici Düzeltmesi */
 .ig-story-viewer {
-      position: absolute;
-      inset: 0;
-      background: #000;
-      z-index: 260;
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 45px 12px 24px;
-    }
-    .ig-story-viewer.active { display: flex; }
-    
-    .ig-story-progress {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  z-index: 260;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 45px 12px 24px;
+}
+.ig-story-viewer.active { display: flex; }
+.ig-story-progress {
       height: 3px !important;
       background: rgba(255, 255, 255, 0.3) !important;
       border-radius: 2px !important;
       overflow: hidden !important;
       margin-bottom: 12px !important;
     }
-    .ig-story-progress-fill { height: 100%; width: 100%; background: #fff; }
-    
-    .ig-story-v-header {
-      display: flex; justify-content: space-between; align-items: center; z-index: 20;
+
+    .ig-story-progress-fill {
+      height: 100% !important;
+      width: 100% !important;
+      background: #ffffff !important;
     }
-    .ig-story-v-user { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-    .ig-story-v-avatar {
-      width: 32px; height: 32px; border-radius: 50%; background-size: cover; background-position: center; border: 1px solid #fff;
-    }
-    .ig-story-v-img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 0.95;
-    }
-    .ig-story-caption-overlay {
-      position: relative; z-index: 20; text-align: center; font-size: 13.5px;
-      font-weight: 500; text-shadow: 0 1px 6px rgba(0,0,0,0.9); margin-bottom: 14px; padding: 0 10px; color: #fff;
-    }
-    .ig-story-footer {
-      position: relative; z-index: 20; display: flex; align-items: center; gap: 10px;
-    }
-    .ig-story-reply {
-      flex: 1; border: 1px solid rgba(255,255,255,0.5); border-radius: 20px;
-      padding: 8px 14px; font-size: 12px; color: #eee; background: rgba(0,0,0,0.3);
-    }
+.ig-story-v-user { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.ig-story-v-avatar {
+  width: 32px; height: 32px; border-radius: 50%; background-size: cover; background-position: center; border: 1px solid #fff;
+}
+.ig-story-v-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 0.95;
+}
+.ig-story-caption-overlay {
+  position: relative; z-index: 20; text-align: center; font-size: 13.5px;
+  font-weight: 500; text-shadow: 0 1px 6px rgba(0,0,0,0.9); margin-bottom: 14px; padding: 0 10px;
+}
+.ig-story-footer {
+  position: relative; z-index: 20; display: flex; align-items: center; gap: 10px;
+}
+.ig-story-reply {
+  flex: 1; border: 1px solid rgba(255,255,255,0.5); border-radius: 20px;
+  padding: 8px 14px; font-size: 12px; color: #eee; background: rgba(0,0,0,0.3);
+}
 
 /* Diğer standart IG bileşenleri */
 .ig-post { margin-bottom: 14px; border-bottom: 0.5px solid #121212; padding-bottom: 10px; }
@@ -3639,19 +3639,18 @@
     </div>
   </div>
 
- 
+  <!-- HİKAYE GÖRÜNTÜLEYİCİ OVERLAY -->
   <div class="ig-story-viewer" id="igStoryViewer">
     <div>
       <div class="ig-story-progress"><div class="ig-story-progress-fill"></div></div>
       <div class="ig-story-v-header">
+        <!-- Yuvarlak PP'ye Basınca Profil Açılır -->
         <div class="ig-story-v-user" id="igStoryUserTrigger">
           <div class="ig-story-v-avatar" id="igStoryVAvatar"></div>
-          <strong style="font-size:13px; color:#fff;" id="igStoryVUsername">user</strong>
+          <strong style="font-size:13px;" id="igStoryVUsername">user</strong>
           <span style="font-size:12px; color:#ccc;" id="igStoryVTime">3 sa</span>
         </div>
-        <!-- Çarpı butonuna kesin tıklanabilirlik eklendi -->
-        <span style="font-size:24px; cursor:pointer; padding:5px 12px; color:#ffffff; z-index:9999;" onclick="closeIgStory(event)">✕</span>
-      </div>
+      <span style="font-size:22px; cursor:pointer; padding:0 6px; color:#fff;" onclick="closeIgStory(event)">✕</span>      </div>
     </div>
 
     <img class="ig-story-v-img" id="igStoryVImg" src="" alt="">
@@ -3666,7 +3665,7 @@
     </div>
   </div>
 
-  
+  <!-- YORUMLAR PENCERESİ -->
   <div class="ig-comments-modal" id="igCommentsModal">
     <div class="ig-comments-header">
       <span style="font-size:20px; cursor:pointer;" onclick="closeIgComments()">‹</span>
@@ -6080,8 +6079,7 @@ window.closeIgStory = function(e) {
   document.getElementById("igStoryViewer").classList.remove("active");
 };
 
-// Ekranın sağ veya soluna tıklayarak akıcı geçiş yapma
-const storyViewerEl = document.getElementById("igStoryViewer");
+const storyViewestoryViewerEl = document.getElementById("igStoryViewer");rEl = document.getElementById("igStoryViewer");
 if (storyViewerEl) {
   storyViewerEl.onclick = function(e) {
     if (
