@@ -4255,6 +4255,27 @@ container.innerHTML = '<div class="grupo">' +
   document.getElementById("noteEditor").classList.remove("active");
   document.getElementById("instagramApp")?.classList.remove("open");
 };
+    // INSTAGRAM UYGULAMASINI AÇ
+window.openInstagram = function() {
+  // Açık olan diğer uygulamaları kapat
+  document.querySelectorAll(".app-window").forEach(app => {
+    app.classList.remove("open");
+    app.classList.remove("active");
+  });
+
+  // Instagram'ı aç
+  const instagram = document.getElementById("instagramApp");
+
+  if (instagram) {
+    instagram.classList.add("open");
+
+    // Ana akışı ve hikâyeleri yükle
+    renderIgFeed();
+    renderIgStories();
+  } else {
+    console.error("Instagram uygulaması bulunamadı!");
+  }
+};
 
 window.closeLetterboxd = function() {
   document.getElementById("letterboxdApp").classList.remove("open");
