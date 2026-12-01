@@ -3500,181 +3500,6 @@
   </div>
 
 </div>
-           <!-- INSTAGRAM UYGULAMASI -->
-<div class="instagram-app app-window" id="instagramApp">
-
-  <!-- 1. ANA AKIŞ SEKMESİ -->
-  <div class="ig-view active" id="igHomeView">
-    <div class="ig-header">
-      <span class="ig-logo-text">Instagram</span>
-      <div style="display:flex; gap:14px; align-items:center;">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-      </div>
-    </div>
-
-    <div class="ig-scroll-area">
-      <!-- Hikayeler -->
-      <div class="ig-stories-bar" id="igStoriesBar"></div>
-      <!-- Gönderiler -->
-      <div id="igFeedContainer"></div>
-    </div>
-  </div>
-
-  <!-- 2. DM (MESAJLAR) SEKMESİ -->
-  <div class="ig-view" id="igDmView">
-    <div class="ig-header">
-      <span style="font-weight:700; font-size:16px;">icarus</span>
-      <span style="font-size:12px; color:#8e8e8e;">Mesajlar</span>
-    </div>
-    <div class="ig-search-box">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <span>Ara</span>
-    </div>
-    <div class="ig-scroll-area" id="igDmList"></div>
-
-    <!-- DM Sohbet İçi -->
-    <div class="ig-dm-chat-box" id="igDmChatBox">
-      <div class="ig-header">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span style="font-size:22px; cursor:pointer;" onclick="closeIgDmChat()">‹</span>
-          <div class="ig-post-avatar" id="igDmChatAvatar"></div>
-          <strong style="font-size:13.5px;" id="igDmChatUser">user</strong>
-        </div>
-      </div>
-      <div class="ig-scroll-area" id="igDmMessages" style="padding:12px; display:flex; flex-direction:column; gap:8px;"></div>
-      <div class="ig-comment-input-box">
-        <input type="text" class="ig-comment-input" id="igDmInput" placeholder="Mesaj yaz..." onkeypress="if(event.key==='Enter') sendIgDm()">
-        <span style="color:#0095f6; font-size:12.5px; font-weight:600; cursor:pointer;" onclick="sendIgDm()">Gönder</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. ARA / KEŞFET SEKMESİ (6 POST) -->
-  <div class="ig-view" id="igExploreView">
-    <div class="ig-search-box" style="margin-top:6px;">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <span>Ara</span>
-    </div>
-    <div class="ig-scroll-area">
-      <div class="ig-photo-grid" id="igExploreGrid"></div>
-    </div>
-  </div>
-
-  <!-- 4. PROFİL SEKMESİ (ANA HESAP VE DİĞER KULLANICILAR) -->
-  <div class="ig-view" id="igProfileView">
-    <div class="ig-header">
-      <div style="display:flex; align-items:center; gap:6px;">
-        <span id="igProfBackBtn" style="font-size:22px; cursor:pointer; display:none;" onclick="openIgProfile('icarus')">‹</span>
-        <strong style="font-size:16px;" id="igProfHeaderUser">icarus</strong>
-      </div>
-      <div style="display:flex; gap:14px;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </div>
-    </div>
-
-    <div class="ig-scroll-area">
-      <div class="ig-profile-top">
-        <div class="ig-profile-row">
-          <div class="ig-profile-big-avatar" id="igProfAvatar"></div>
-          <div class="ig-profile-stats">
-            <div class="ig-stat-box"><strong id="igProfPostsCount">6</strong><span>gönderi</span></div>
-            <div class="ig-stat-box"><strong id="igProfFollowers">5005</strong><span>takipçi</span></div>
-            <div class="ig-stat-box"><strong id="igProfFollowing">66</strong><span>takip</span></div>
-          </div>
-        </div>
-        <div class="ig-profile-bio">
-          <strong id="igProfName">taehyung</strong>
-          <span id="igProfBioText"></span>
-        </div>
-        <div class="ig-profile-btns" id="igProfButtons">
-          <div class="ig-gray-btn">Profili düzenle</div>
-          <div class="ig-gray-btn">Profili paylaş</div>
-        </div>
-      </div>
-
-      <div class="ig-grid-tabs">
-        <div class="ig-grid-tab active">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        </div>
-        <div class="ig-grid-tab">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-        </div>
-        <div class="ig-grid-tab">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </div>
-      </div>
-
-      <div class="ig-photo-grid" id="igProfGrid"></div>
-    </div>
-  </div>
-
-  <!-- ALT MENÜ ÇUBUĞU -->
-  <div class="ig-bottom-nav">
-    <!-- Ana Sayfa -->
-    <div class="ig-nav-btn active" onclick="switchIgTab('igHomeView', this)">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-    </div>
-    <!-- Reels (Tıklanamaz) -->
-    <div class="ig-nav-btn disabled">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-    </div>
-    <!-- DM -->
-    <div class="ig-nav-btn" onclick="switchIgTab('igDmView', this)">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-    </div>
-    
-    <div class="ig-nav-btn" onclick="switchIgTab('igExploreView', this)">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    </div>
-    
-    <div class="ig-nav-btn" onclick="openIgProfile('ic4rus'); switchIgTab('igProfileView', this)">
-      <div class="ig-nav-profile-pic" style="background-image: url('icarusletterboxd.jpg');"></div>
-    </div>
-  </div>
-
-  <!-- HİKAYE GÖRÜNTÜLEYİCİ OVERLAY -->
-  <div class="ig-story-viewer" id="igStoryViewer">
-    <div>
-      <div class="ig-story-progress"><div class="ig-story-progress-fill"></div></div>
-      <div class="ig-story-v-header">
-        <!-- Yuvarlak PP'ye Basınca Profil Açılır -->
-        <div class="ig-story-v-user" id="igStoryUserTrigger">
-          <div class="ig-story-v-avatar" id="igStoryVAvatar"></div>
-          <strong style="font-size:13px;" id="igStoryVUsername">user</strong>
-          <span style="font-size:12px; color:#ccc;" id="igStoryVTime">3 sa</span>
-        </div>
-      <span style="font-size:22px; cursor:pointer; padding:0 6px; color:#fff;" onclick="closeIgStory(event)">✕</span>      </div>
-    </div>
-
-    <img class="ig-story-v-img" id="igStoryVImg" src="" alt="">
-
-    <div>
-      <div class="ig-story-caption-overlay" id="igStoryVCaption"></div>
-      <div class="ig-story-footer">
-        <div class="ig-story-reply">Mesaj gönder...</div>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-      </div>
-    </div>
-  </div>
-
-  <!-- YORUMLAR PENCERESİ -->
-  <div class="ig-comments-modal" id="igCommentsModal">
-    <div class="ig-comments-header">
-      <span style="font-size:20px; cursor:pointer;" onclick="closeIgComments()">‹</span>
-      <span>Yorumlar</span>
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-    </div>
-    <div class="ig-comments-list" id="igCommentsList"></div>
-    <div class="ig-comment-input-box">
-      <div class="ig-comment-av" style="background-image: url('icarusletterboxd.jpg');"></div>
-      <input type="text" class="ig-comment-input" id="igNewCommentInput" placeholder="Yorum ekle..." onkeypress="if(event.key==='Enter') addIgComment()">
-      <span style="color:#0095f6; font-size:12.5px; font-weight:600; cursor:pointer;" onclick="addIgComment()">Paylaş</span>
-    </div>
-  </div>
-
-</div>
             <!-- X (TWITTER) UYGULAMASI -->
 <div class="twitter-app app-window" id="twitterApp">
 
@@ -4159,14 +3984,12 @@ console.log("appScreen visibility:", getComputedStyle(document.querySelector(".a
       { nombre: 'Gmail', icono: 'Gmail.jpg' },
       { nombre: 'X', icono: 'twitter.jpg' },
       { nombre: 'Notes', icono: 'Notes.jpg' },
-      { nombre: 'Instagram', icono: 'insta.jpg' },
+      { nombre: 'Files', icono: 'files.jpg' },
       { nombre: 'Calculator', icono: 'hesapmakinesi.jpg' },
       { nombre: 'Maps', icono: 'harita.jpg' },
       { nombre: 'Camera', icono: 'camera.jpg' },
       { nombre: 'TikTok', icono: 'TikTok.jpg' },
       { nombre: 'Letterboxd', icono: 'Letterboxd.jpg' },
-      { nombre: 'Files', icono: 'files.jpg' },
-      { nombre: 'Salud', icono: 'https://firebasestorage.googleapis.com/v0/b/fotos-3cba1.appspot.com/o/ios14%2Fsalud.png?alt=media&token=fee7445d-600c-4146-a590-1adc1d40001b' }
     ]
   };
 
@@ -5479,9 +5302,6 @@ window.openTikTok = function() {
   }
 };
 
-// =================================================
-// INSTAGRAM VERİTABANI VE İŞLEVLERİ
-// =================================================
 
 const igUsers = {
   ic4rus: {
@@ -5516,8 +5336,8 @@ const igUsers = {
     bio: "look at this godforsaken mess that you made me",
     isOwn: false,
     stories: [
-      { img: "https://lilacrez.github.io/fotoyirmialti.jpg", time: "1 sa", caption: "gece provası bitti" },
-      { img: "https://lilacrez.github.io/fotodort.jpg", time: "45 dk", caption: "ayak parmaklarım acıyor" }
+      { img: "https://lilacrez.github.io/sylviast1.jpg", time: "1 sa", caption: "" },
+      { img: "https://lilacrez.github.io/sylviast2.jpg", time: "45 dk", caption: "" }
     ],
     grid: [
       "https://lilacrez.github.io/fotoyirmialti.jpg",
@@ -5538,7 +5358,7 @@ const igUsers = {
     bio: "seoul",
     isOwn: false,
     stories: [
-      { img: "https://lilacrez.github.io/fotomotor.jpg", time: "4 sa", caption: "saçlar yeni değil üç aydır böyle" }
+      { img: "https://lilacrez.github.io/fotomotor.jpg", time: "4 sa", caption: "" }
     ],
     grid: [
       "https://lilacrez.github.io/fotomotor.jpg",
