@@ -5490,9 +5490,9 @@ const igUsers = {
       "https://lilacrez.github.io/weeknd.jpg"
     ]
   },
-  parkjimim: {
-    username: "parkjimim",
-    name: "jimin",
+  rinturn: {
+    username: "rinturn",
+    name: "rin",
     avatar: "rin.jpg",
     postsCount: "21",
     followers: "1.840",
@@ -5511,8 +5511,8 @@ const igUsers = {
       "https://lilacrez.github.io/fotoyirmibir.jpg"
     ]
   },
-  agustd: {
-    username: "agustd",
+  yoonie: {
+    username: "yoonie",
     name: "yoongi",
     avatar: "yoongi.jpg",
     postsCount: "7",
@@ -5532,8 +5532,8 @@ const igUsers = {
       "https://lilacrez.github.io/fotoyirmiuc.jpg"
     ]
   },
-  uarmyhope: {
-    username: "uarmyhope",
+  hoseokp: {
+    username: "hoseokp",
     name: "hoseok",
     avatar: "hoseok.jpg",
     postsCount: "18",
@@ -5553,8 +5553,8 @@ const igUsers = {
       "https://lilacrez.github.io/indir%20(25).jpg"
     ]
   }, // <-- DÜZELTME 1: Burası virgüle çevrildi
-  mnijgguk: {
-    username: "mnijgguk",
+  syluvia: {
+    username: "syluvia",
     name: "jungkook",
     avatar: "jungkokselca.jpg",
     postsCount: "18",
@@ -5597,18 +5597,18 @@ const igUsers = {
 const igPosts = [
   {
     id: 1,
-    user: "parkjimim",
+    user: "rinturn",
     image: "https://lilacrez.github.io/fotomotor.jpg",
     likes: 412,
     liked: false,
     caption: "☺️",
     comments: [
-      { user: "thv", text: "yakıyosun kardesim benim saclar yeni mi", time: "22 sa", reply: { user: "parkjimim", text: "@thv üç aydır böyle taehyung", time: "21 sa" } }
+      { user: "thv", text: "yakıyosun kardesim benim saclar yeni mi", time: "22 sa", reply: { user: "rinturn", text: "@thv üç aydır böyle taehyung", time: "21 sa" } }
     ]
   },
   {
     id: 2,
-    user: "mnijgguk",
+    user: "syluvia",
     image: "https://lilacrez.github.io/fotoyirmialti.jpg",
     likes: 689,
     liked: true,
@@ -5619,7 +5619,7 @@ const igPosts = [
   },
   {
     id: 3,
-    user: "agustd",
+    user: "yoonie",
     image: "https://lilacrez.github.io/fotoyirmisekiz.jpg",
     likes: 530,
     liked: false,
@@ -5628,7 +5628,7 @@ const igPosts = [
   },
   {
     id: 4,
-    user: "uarmyhope",
+    user: "hoseokp",
     image: "https://lilacrez.github.io/fotoyirmi.jpg",
     likes: 495,
     liked: false,
@@ -5637,7 +5637,7 @@ const igPosts = [
   },
   {
     id: 5,
-    user: "mnijgguk",
+    user: "syluvia",
     image: "https://lilacrez.github.io/fotodort.jpg",
     likes: 720,
     liked: false,
@@ -5646,7 +5646,7 @@ const igPosts = [
   },
   {
     id: 6,
-    user: "parkjimim",
+    user: "rinturn",
     image: "https://lilacrez.github.io/fotoiki.jpg",
     likes: 388,
     liked: false,
@@ -5655,7 +5655,7 @@ const igPosts = [
   },
   {
     id: 7,
-    user: "agustd",
+    user: "yoonie",
     image: "https://lilacrez.github.io/fotoyirmidokuz.jpg",
     likes: 610,
     liked: false,
@@ -5664,7 +5664,7 @@ const igPosts = [
   },
   {
     id: 8,
-    user: "uarmyhope",
+    user: "hoseokp",
     image: "https://lilacrez.github.io/fotoondort.jpg",
     likes: 441,
     liked: false,
@@ -5673,7 +5673,7 @@ const igPosts = [
   },
   {
     id: 9,
-    user: "mnijgguk",
+    user: "syluvia",
     image: "https://lilacrez.github.io/fotoonuc.jpg",
     likes: 815,
     liked: false,
@@ -5682,7 +5682,7 @@ const igPosts = [
   },
   {
     id: 10,
-    user: "parkjimim",
+    user: "rinturn",
     image: "https://lilacrez.github.io/fotoyirmibes.jpg",
     likes: 350,
     liked: false,
@@ -5691,7 +5691,7 @@ const igPosts = [
   },
   {
     id: 11,
-    user: "agustd",
+    user: "yoonie",
     image: "https://lilacrez.github.io/fotoyirmiiki.jpg",
     likes: 590,
     liked: false,
@@ -5700,7 +5700,7 @@ const igPosts = [
   },
   {
     id: 12,
-    user: "uarmyhope",
+    user: "hoseokp",
     image: "https://lilacrez.github.io/fotodokuz.jpg",
     likes: 502,
     liked: false,
@@ -5846,7 +5846,7 @@ window.openIgComments = function(postId) {
     const cu = igUsers[c.user] || igUsers.thv;
     let replyHtml = "";
     if (c.reply) {
-      const ru = igUsers[c.reply.user] || igUsers.parkjimim;
+      const ru = igUsers[c.reply.user] || igUsers.rinturn;
       replyHtml = `
         <div class="ig-comment-reply-indent">
           <div class="ig-comment-av" style="width:24px; height:24px; background-image:url('${ru.avatar}');"></div>
