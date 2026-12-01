@@ -1884,7 +1884,6 @@
   visibility: visible;
 }
 
-/* Sekme Görünümleri */
 .ig-view {
   flex: 1;
   display: none;
@@ -1894,7 +1893,6 @@
 }
 .ig-view.active { display: flex; }
 
-/* Üst Header */
 .ig-header {
   height: 44px;
   padding: 0 14px;
@@ -1905,12 +1903,12 @@
   flex-shrink: 0;
 }
 
+/* Instagram Logosu Küçültüldü ve Şıklaştırıldı */
 .ig-logo-text {
-  font-family: 'Georgia', serif;
-  font-style: italic;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
+  font-family: 'Instagram Sans', 'Billabong', 'Georgia', serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
   color: #fff;
 }
 
@@ -1921,13 +1919,16 @@
 }
 .ig-scroll-area::-webkit-scrollbar { display: none; }
 
-/* Hikayeler Çubuğu */
+/* Hikayeler Çubuğu - Scroll Bar Yok Edildi ve Dokunmatik Yapıldı */
 .ig-stories-bar {
   display: flex;
   gap: 12px;
   padding: 10px 12px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
   border-bottom: 0.5px solid #1a1a1a;
+  touch-action: pan-x;
 }
 .ig-stories-bar::-webkit-scrollbar { display: none; }
 
@@ -1972,96 +1973,7 @@
   max-width: 64px;
 }
 
-/* Gönderi Kartları */
-.ig-post { margin-bottom: 14px; border-bottom: 0.5px solid #121212; padding-bottom: 10px; }
-.ig-post-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 12px;
-}
-.ig-post-user { display: flex; align-items: center; gap: 9px; cursor: pointer; }
-.ig-post-avatar {
-  width: 30px; height: 30px; border-radius: 50%;
-  background-size: cover; background-position: center; background-color: #222;
-}
-.ig-post-username { font-size: 13px; font-weight: 600; color: #fff; }
-.ig-post-img {
-  width: 100%;
-  aspect-ratio: 4 / 4.5;
-  object-fit: cover;
-  background-color: #111;
-  display: block;
-}
-.ig-post-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 12px 6px;
-}
-.ig-post-left-icons { display: flex; gap: 14px; align-items: center; }
-.ig-icon-btn { cursor: pointer; display: flex; align-items: center; color: #fff; }
-.ig-post-likes { font-size: 12.5px; font-weight: 600; padding: 0 12px 4px; }
-.ig-post-caption { font-size: 12.5px; padding: 0 12px 4px; line-height: 1.35; color: #f1f1f1; }
-.ig-post-caption strong { margin-right: 5px; }
-.ig-view-comments { font-size: 12px; color: #8e8e8e; padding: 0 12px; cursor: pointer; }
-
-/* Alt Navigasyon Çubuğu */
-.ig-bottom-nav {
-  height: 54px;
-  background-color: #000;
-  border-top: 0.5px solid #1f1f1f;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  padding-bottom: 12px;
-  flex-shrink: 0;
-}
-.ig-nav-btn { color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.ig-nav-btn.disabled { opacity: 0.45; cursor: default; }
-.ig-nav-profile-pic {
-  width: 24px; height: 24px; border-radius: 50%;
-  background-size: cover; background-position: center; border: 1.5px solid transparent;
-}
-.ig-nav-btn.active .ig-nav-profile-pic { border-color: #fff; }
-
-/* Profil Sayfası */
-.ig-profile-top { padding: 14px 14px 10px; }
-.ig-profile-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.ig-profile-big-avatar {
-  width: 74px; height: 74px; border-radius: 50%;
-  background-size: cover; background-position: center; border: 1px solid #333;
-}
-.ig-profile-stats { display: flex; gap: 20px; text-align: center; padding-right: 10px; }
-.ig-stat-box strong { display: block; font-size: 15px; font-weight: 700; color: #fff; }
-.ig-stat-box span { font-size: 11.5px; color: #ccc; }
-.ig-profile-bio { font-size: 12.5px; line-height: 1.4; margin-bottom: 12px; }
-.ig-profile-bio strong { display: block; font-size: 13px; margin-bottom: 2px; }
-.ig-profile-btns { display: flex; gap: 6px; margin-bottom: 14px; }
-.ig-gray-btn {
-  flex: 1; background: #262626; color: #fff; border: none;
-  border-radius: 7px; padding: 6px 0; font-size: 12px; font-weight: 600; text-align: center;
-}
-.ig-grid-tabs {
-  display: flex; border-top: 0.5px solid #222; border-bottom: 0.5px solid #222;
-}
-.ig-grid-tab {
-  flex: 1; padding: 9px 0; display: flex; justify-content: center; color: #777;
-}
-.ig-grid-tab.active { color: #fff; border-bottom: 1.5px solid #fff; }
-.ig-photo-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
-}
-.ig-grid-cell {
-  aspect-ratio: 1 / 1.15;
-  background-size: cover;
-  background-position: center;
-  background-color: #161616;
-}
-
-/* Tam Ekran Hikaye Görüntüleyici */
+/* Hikaye Görüntüleyici Düzeltmesi */
 .ig-story-viewer {
   position: absolute;
   inset: 0;
@@ -2070,7 +1982,7 @@
   display: none;
   flex-direction: column;
   justify-content: space-between;
-  padding: 36px 12px 24px;
+  padding: 45px 12px 24px;
 }
 .ig-story-viewer.active { display: flex; }
 .ig-story-progress {
@@ -2078,44 +1990,72 @@
 }
 .ig-story-progress-fill { height: 100%; width: 100%; background: #fff; }
 .ig-story-v-header {
-  display: flex; justify-content: space-between; align-items: center; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center; z-index: 20;
 }
 .ig-story-v-user { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 .ig-story-v-avatar {
   width: 32px; height: 32px; border-radius: 50%; background-size: cover; background-position: center; border: 1px solid #fff;
 }
 .ig-story-v-img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 0.92;
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 0.95;
 }
 .ig-story-caption-overlay {
-  position: relative; z-index: 10; text-align: center; font-size: 13.5px;
+  position: relative; z-index: 20; text-align: center; font-size: 13.5px;
   font-weight: 500; text-shadow: 0 1px 6px rgba(0,0,0,0.9); margin-bottom: 14px; padding: 0 10px;
 }
 .ig-story-footer {
-  position: relative; z-index: 10; display: flex; align-items: center; gap: 10px;
+  position: relative; z-index: 20; display: flex; align-items: center; gap: 10px;
 }
 .ig-story-reply {
   flex: 1; border: 1px solid rgba(255,255,255,0.5); border-radius: 20px;
   padding: 8px 14px; font-size: 12px; color: #eee; background: rgba(0,0,0,0.3);
 }
 
-/* Yorumlar Penceresi (Bottom Sheet) */
+/* Diğer standart IG bileşenleri */
+.ig-post { margin-bottom: 14px; border-bottom: 0.5px solid #121212; padding-bottom: 10px; }
+.ig-post-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; }
+.ig-post-user { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+.ig-post-avatar { width: 30px; height: 30px; border-radius: 50%; background-size: cover; background-position: center; background-color: #222; }
+.ig-post-username { font-size: 13px; font-weight: 600; color: #fff; }
+.ig-post-img { width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; background-color: #111; display: block; }
+.ig-post-actions { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px 6px; }
+.ig-post-left-icons { display: flex; gap: 14px; align-items: center; }
+.ig-icon-btn { cursor: pointer; display: flex; align-items: center; color: #fff; }
+.ig-post-likes { font-size: 12.5px; font-weight: 600; padding: 0 12px 4px; }
+.ig-post-caption { font-size: 12.5px; padding: 0 12px 4px; line-height: 1.35; color: #f1f1f1; }
+.ig-post-caption strong { margin-right: 5px; }
+.ig-view-comments { font-size: 12px; color: #8e8e8e; padding: 0 12px; cursor: pointer; }
+
+.ig-bottom-nav {
+  height: 54px; background-color: #000; border-top: 0.5px solid #1f1f1f;
+  display: flex; justify-content: space-around; align-items: center; padding-bottom: 12px; flex-shrink: 0;
+}
+.ig-nav-btn { color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.ig-nav-btn.disabled { opacity: 0.45; cursor: default; }
+.ig-nav-profile-pic { width: 24px; height: 24px; border-radius: 50%; background-size: cover; background-position: center; border: 1.5px solid transparent; }
+.ig-nav-btn.active .ig-nav-profile-pic { border-color: #fff; }
+
+.ig-profile-top { padding: 14px 14px 10px; }
+.ig-profile-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.ig-profile-big-avatar { width: 74px; height: 74px; border-radius: 50%; background-size: cover; background-position: center; border: 1px solid #333; }
+.ig-profile-stats { display: flex; gap: 20px; text-align: center; padding-right: 10px; }
+.ig-stat-box strong { display: block; font-size: 15px; font-weight: 700; color: #fff; }
+.ig-stat-box span { font-size: 11.5px; color: #ccc; }
+.ig-profile-bio { font-size: 12.5px; line-height: 1.4; margin-bottom: 12px; }
+.ig-profile-bio strong { display: block; font-size: 13px; margin-bottom: 2px; }
+.ig-profile-btns { display: flex; gap: 6px; margin-bottom: 14px; }
+.ig-gray-btn { flex: 1; background: #262626; color: #fff; border: none; border-radius: 7px; padding: 6px 0; font-size: 12px; font-weight: 600; text-align: center; cursor: pointer; }
+.ig-grid-tabs { display: flex; border-top: 0.5px solid #222; border-bottom: 0.5px solid #222; }
+.ig-grid-tab { flex: 1; padding: 9px 0; display: flex; justify-content: center; color: #777; }
+.ig-grid-tab.active { color: #fff; border-bottom: 1.5px solid #fff; }
+.ig-photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.ig-grid-cell { aspect-ratio: 1 / 1.15; background-size: cover; background-position: center; background-color: #161616; }
+
 .ig-comments-modal {
-  position: absolute;
-  inset: 0;
-  background: #121212;
-  z-index: 255;
-  display: flex;
-  flex-direction: column;
-  padding-top: 34px;
-  transform: translateY(100%);
-  transition: transform 0.28s ease;
+  position: absolute; inset: 0; background: #121212; z-index: 255; display: flex; flex-direction: column; padding-top: 34px; transform: translateY(100%); transition: transform 0.28s ease;
 }
 .ig-comments-modal.active { transform: translateY(0); }
-.ig-comments-header {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 10px 14px; border-bottom: 0.5px solid #262626; font-size: 14px; font-weight: 600;
-}
+.ig-comments-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 0.5px solid #262626; font-size: 14px; font-weight: 600; }
 .ig-comments-list { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 14px; }
 .ig-comment-row { display: flex; gap: 10px; align-items: flex-start; }
 .ig-comment-av { width: 30px; height: 30px; border-radius: 50%; background-size: cover; background-position: center; flex-shrink: 0; }
@@ -2123,25 +2063,12 @@
 .ig-comment-meta { font-size: 11px; color: #8e8e8e; margin-bottom: 2px; }
 .ig-comment-meta strong { color: #fff; margin-right: 5px; }
 .ig-comment-reply-indent { margin-left: 38px; display: flex; gap: 8px; margin-top: 8px; }
-.ig-comment-input-box {
-  padding: 10px 12px 22px; border-top: 0.5px solid #262626; display: flex; align-items: center; gap: 10px; background: #000;
-}
-.ig-comment-input {
-  flex: 1; background: #1c1c1e; border: none; border-radius: 18px; padding: 8px 12px; color: #fff; font-size: 12px; outline: none;
-}
-
-/* Keşfet (Ara) ve DM */
-.ig-search-box {
-  margin: 8px 12px; background: #262626; border-radius: 10px; padding: 7px 12px;
-  display: flex; align-items: center; gap: 8px; color: #8e8e8e; font-size: 13px;
-}
-.ig-dm-item {
-  display: flex; align-items: center; gap: 12px; padding: 10px 14px; cursor: pointer;
-}
+.ig-comment-input-box { padding: 10px 12px 22px; border-top: 0.5px solid #262626; display: flex; align-items: center; gap: 10px; background: #000; }
+.ig-comment-input { flex: 1; background: #1c1c1e; border: none; border-radius: 18px; padding: 8px 12px; color: #fff; font-size: 12px; outline: none; }
+.ig-search-box { margin: 8px 12px; background: #262626; border-radius: 10px; padding: 7px 12px; display: flex; align-items: center; gap: 8px; color: #8e8e8e; font-size: 13px; }
+.ig-dm-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; cursor: pointer; }
 .ig-dm-item:active { background: #141414; }
-.ig-dm-chat-box {
-  position: absolute; inset: 0; background: #000; z-index: 250; display: none; flex-direction: column; padding-top: 34px;
-}
+.ig-dm-chat-box { position: absolute; inset: 0; background: #000; z-index: 250; display: none; flex-direction: column; padding-top: 34px; }
 .ig-dm-chat-box.active { display: flex; }
     /* =================================================
    X (TWITTER) ARAYÜZÜ STİLLERİ
@@ -5520,72 +5447,71 @@ const igPosts = [
   }
 ];
 
-const igExplorePosts = [
-  "https://lilacrez.github.io/indir%20(37).jpg",
-  "https://lilacrez.github.io/indir%20(36).jpg",
-  "https://lilacrez.github.io/indir%20(34).jpg",
-  "https://lilacrez.github.io/indir%20(32).jpg",
-  "https://lilacrez.github.io/indir%20(27).jpg",
-  "https://lilacrez.github.io/indir%20(18).jpg"
-];
-
 const igDmChats = [
   {
-    user: "mnijgguk",
-    lastMsg: "hikayene yanıt verdi",
-    time: "14 dk",
+    user: "syluvia",
+    lastMsg: "kıyamam",
+    time: "20 sa",
     messages: [
-      { sender: "them", text: "o fotoğrafı ne zaman çektin" },
-      { sender: "me", text: "dün gece bowling çıkışında" }
+      { sender: "them", text: "sil bunu" },
+      { sender: "me", text: "yalnız hikayemi sildirmeye çalışman falan sikimi kaldırıyor laflarımızı düzgün seçersek" }
+      { sender: "them", text: "geri zekalı" },
+      { sender: "them", text: "bilerek yapıyorsun değil mi" },
+      { sender: "me", text: "kaslarımı görür görmez acımasızca sikileceğin anı hayal etmeye başlaman benim suçum değil jeongguk" },
+      { sender: "them", text: "her şey senin suçun icarus" },
+      { sender: "them", text: "en çok da böyle görünmek" },
+      { sender: "me", text: "kıyamam" },
     ]
   },
   {
-    user: "parkjimim",
-    lastMsg: "yakıyosun",
-    time: "2 sa",
+    user: "rinue",
+    lastMsg: "sana kaptıracak tek bi twinkim daha yok artık dur",
+    time: "6 sa",
     messages: [
-      { sender: "them", text: "bu akşam garaja geçecek misin" },
-      { sender: "me", text: "birazdan çıkıyorum" }
+      { sender: "them", text: "sana kaptıracak tek bi twinkim daha yok artık dur" },
+      { sender: "me", text: "sen mi diyosun bunu aq sana kaptıra kaptıra şehirde adam kalmadı" }
     ]
   },
   {
-    user: "agustd",
-    lastMsg: "tamamdır",
-    time: "1 g",
+    user: "amygdalagi",
+    lastMsg: "en azından garajı sallamıyoruz",
+    time: "2 g",
     messages: [
-      { sender: "me", text: "parçaları bıraktım" },
-      { sender: "them", text: "tamamdır" }
+      { sender: "me", text: "sesiniz beynimin içine kadar giriyor saat sabahın üçü sizi sikerim bak" },
+      { sender: "them", text: "kanka biz gayet vanilya ve sevimli bi sekilde sevisiyoruz bunun sesine tam olarak nasıl kurulmus olabilirsin ya bu adam askın dusmani mi" }
+      { sender: "them", text: "en azından garajı sallamıyoruz jeongguku çağırdığın günlerde olduğu gibi aq" }
     ]
   }
 ];
 
-let currentIgPostId = null;
-let currentIgDmUser = null;
-
-window.openInstagram = function() {
-  document.querySelectorAll(".app-window").forEach(app => {
-    app.classList.remove("open", "active");
-  });
-  document.getElementById("instagramApp").classList.add("open");
-  renderIgStories();
-  renderIgFeed();
-  renderIgExplore();
-  renderIgDmList();
-  openIgProfile("thv");
+// Hikaye Görüntüleyici Kapatma ve Tıklama Düzeltmesi
+window.closeIgStory = function(e) {
+  if (e) e.stopPropagation();
+  document.getElementById("igStoryViewer").classList.remove("active");
 };
 
-function renderIgFeed() {
-  const feed = document.getElementById("igFeedContainer");
-  if (!feed) return;
-  feed.innerHTML = "";
-  igPosts.forEach(post => {
-    const u = igUsers[post.user];
-    const heartFill = post.liked ? "#ff3040" : "none";
-    const heartStroke = post.liked ? "#ff3040" : "#ffffff";
+const storyViewerEl = document.getElementById("igStoryViewer");
+if (storyViewerEl) {
+  storyViewerEl.onclick = function(e) {
+    if (
+      e.target.closest("#igStoryUserTrigger") || 
+      e.target.closest(".ig-story-footer") || 
+      e.target.closest(".ig-story-v-header span") ||
+      e.target.textContent.includes("✕")
+    ) {
+      return;
+    }
 
-    feed.innerHTML += `
-      <div class="ig-post">
-        <div class="ig-post-header">
+    const rect = this.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+
+    if (clickX < rect.width / 2) {
+      prevStory();
+    } else {
+      nextStory();
+    }
+  };
+}
           <div class="ig-post-user" onclick="openIgProfile('${post.user}'); switchIgTab('igProfileView');">
             <div class="ig-post-avatar" style="background-image:url('${u.avatar}');"></div>
             <span class="ig-post-username">${u.username}</span>
