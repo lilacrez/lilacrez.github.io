@@ -6298,9 +6298,18 @@ function closeFilesApp() {
     }
 }
 
-// Aphrodite fotoğrafına tıklandığında çalışacak fonksiyon
+
 function openAphroditeImage() {
-    alert("Aphrodite fotoğrafı açılıyor...");
+    const viewer = document.getElementById("aphroditeViewer");
+    if (viewer) {
+        viewer.style.display = "flex";
+    }
+}
+    function closeAphroditeImage() {
+    const viewer = document.getElementById("aphroditeViewer");
+    if (viewer) {
+        viewer.style.display = "none";
+    }
 }
     // Takvimi Aç
 function openCalendarApp() {
