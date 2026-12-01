@@ -6418,23 +6418,28 @@ if (viewport) {
   const playlistUrl = "https://open.spotify.com/playlist/52BrR11VRaYRNj15G2qhd1?si=79b64160bc454927";
   window.open(playlistUrl, "_blank");
 };
-// Files uygulamasını açar (Diğer uygulamalar gibi .open sınıfını ekler)
-window.openFilesApp = function() {
-  document.querySelectorAll(".app-window").forEach(app => {
-    app.classList.remove("open", "active");
-  });
-  document.getElementById("filesApp").classList.add("open");
-};
+// Files uygulamasını açar
+function openFilesApp() {
+    const modal = document.getElementById("filesApp");
+    if (modal) {
+        modal.style.transform = "translateY(0)";
+        modal.style.visibility = "visible";
+    }
+}
 
-// Files uygulamasını kapatır
-window.closeFilesApp = function() {
-  document.getElementById("filesApp").classList.remove("open");
-};
+// Files uygulamasını kapatıp ana ekrana döner
+function closeFilesApp() {
+    const modal = document.getElementById("filesApp");
+    if (modal) {
+        modal.style.transform = "translateY(100%)";
+        modal.style.visibility = "hidden";
+    }
+}
 
 // Aphrodite fotoğrafına tıklandığında çalışacak fonksiyon
-window.openAphroditeImage = function() {
-  alert("Aphrodite fotoğrafı açılıyor...");
-};
+function openAphroditeImage() {
+    alert("Aphrodite fotoğrafı açılıyor...");
+}
     
   </script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
