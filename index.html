@@ -3953,7 +3953,7 @@
   </div>
 
 </div>
-            <!-- FILES UYGULAMASI -->
+<!-- FILES UYGULAMASI -->
 <div class="files-app app-window" id="filesApp" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #f2f2f7; color: #000; z-index: 250; display: flex; flex-direction: column; transform: translateY(100%); visibility: hidden; transition: transform 0.35s ease, visibility 0.35s;">
   
   <!-- Üst Başlık -->
@@ -6418,23 +6418,23 @@ if (viewport) {
   const playlistUrl = "https://open.spotify.com/playlist/52BrR11VRaYRNj15G2qhd1?si=79b64160bc454927";
   window.open(playlistUrl, "_blank");
 };
-    // Files uygulamasını açar
-function openFilesApp() {
-    const modal = document.getElementById("filesAppModal");
-    if (modal) modal.style.display = "block";
-}
+// Files uygulamasını açar (Diğer uygulamalar gibi .open sınıfını ekler)
+window.openFilesApp = function() {
+  document.querySelectorAll(".app-window").forEach(app => {
+    app.classList.remove("open", "active");
+  });
+  document.getElementById("filesApp").classList.add("open");
+};
 
-// Files uygulamasını kapatıp ana ekrana döner
-function closeFilesApp() {
-    const modal = document.getElementById("filesAppModal");
-    if (modal) modal.style.display = "none";
-}
+// Files uygulamasını kapatır
+window.closeFilesApp = function() {
+  document.getElementById("filesApp").classList.remove("open");
+};
 
-// Aphrodite dosyasına tıklandığında çalışacak fonksiyon
-function openAphroditeImage() {
-    alert("Aphrodite fotoğrafı açılıyor..."); 
-    // İleride buraya fotoğrafı tam ekran gösteren bir modal da ekleyebilirsin.
-}
+// Aphrodite fotoğrafına tıklandığında çalışacak fonksiyon
+window.openAphroditeImage = function() {
+  alert("Aphrodite fotoğrafı açılıyor...");
+};
     
   </script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
