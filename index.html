@@ -5322,9 +5322,13 @@ function renderTikTokFeed() {
   feed.innerHTML = "";
 
   tiktokVideos.forEach((item, index) => {
+    // İlk video için otomatik oynatma ve hızlı yükleme öznitelikleri ekliyoruz
+    const isFirst = index === 0;
+    const preloadAttr = isFirst ? 'autoplay preload="auto"' : 'preload="none"';
+
     feed.innerHTML += `
       <div class="tk-reel">
-        <video src="${item.videoUrl}" loop playsinline onclick="togglePlay(this)"></video>
+        <video src="${item.videoUrl}" loop playsinline ${preloadAttr} onclick="togglePlay(this)"></video>
         
         <!-- Sol Alt Bilgiler -->
         <div class="tk-video-info">
