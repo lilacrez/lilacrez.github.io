@@ -1990,12 +1990,18 @@
 }
 .ig-story-viewer.active { display: flex; }
 .ig-story-progress {
-  height: 2.5px; background: rgba(255,255,255,0.3); border-radius: 2px; overflow: hidden; margin-bottom: 10px;
-}
-.ig-story-progress-fill { height: 100%; width: 100%; background: #fff; }
-.ig-story-v-header {
-  display: flex; justify-content: space-between; align-items: center; z-index: 20;
-}
+      height: 3px !important;
+      background: rgba(255, 255, 255, 0.3) !important;
+      border-radius: 2px !important;
+      overflow: hidden !important;
+      margin-bottom: 12px !important;
+    }
+
+    .ig-story-progress-fill {
+      height: 100% !important;
+      width: 100% !important;
+      background: #ffffff !important;
+    }
 .ig-story-v-user { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 .ig-story-v-avatar {
   width: 32px; height: 32px; border-radius: 50%; background-size: cover; background-position: center; border: 1px solid #fff;
@@ -2075,7 +2081,7 @@
 .ig-dm-chat-box { position: absolute; inset: 0; background: #000; z-index: 250; display: none; flex-direction: column; padding-top: 34px; }
 .ig-dm-chat-box.active { display: flex; }
     /* =================================================
-   X (TWITTER) ARAYÜZÜ STİLLERİ
+   X
 ================================================= */
 .twitter-app {
   position: absolute;
