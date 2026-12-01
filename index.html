@@ -3523,7 +3523,7 @@
   <!-- 2. DM (MESAJLAR) SEKMESİ -->
   <div class="ig-view" id="igDmView">
     <div class="ig-header">
-      <span style="font-weight:700; font-size:16px;">thv</span>
+      <span style="font-weight:700; font-size:16px;">icarus</span>
       <span style="font-size:12px; color:#8e8e8e;">Mesajlar</span>
     </div>
     <div class="ig-search-box">
@@ -3564,8 +3564,8 @@
   <div class="ig-view" id="igProfileView">
     <div class="ig-header">
       <div style="display:flex; align-items:center; gap:6px;">
-        <span id="igProfBackBtn" style="font-size:22px; cursor:pointer; display:none;" onclick="openIgProfile('thv')">‹</span>
-        <strong style="font-size:16px;" id="igProfHeaderUser">thv</strong>
+        <span id="igProfBackBtn" style="font-size:22px; cursor:pointer; display:none;" onclick="openIgProfile('icarus')">‹</span>
+        <strong style="font-size:16px;" id="igProfHeaderUser">icarus</strong>
       </div>
       <div style="display:flex; gap:14px;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -3628,7 +3628,7 @@
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     </div>
     <!-- Profil -->
-    <div class="ig-nav-btn" onclick="openIgProfile('thv'); switchIgTab('igProfileView', this)">
+    <div class="ig-nav-btn" onclick="openIgProfile('icarus'); switchIgTab('igProfileView', this)">
       <div class="ig-nav-profile-pic" style="background-image: url('icarusletterboxd.jpg');"></div>
     </div>
   </div>
@@ -4453,26 +4453,23 @@ container.innerHTML = '<div class="grupo">' +
   document.getElementById("instagramApp")?.classList.remove("open");
   document.getElementById("calendarApp")?.classList.remove("open");
 };
-    // INSTAGRAM UYGULAMASINI AÇ
-window.openInstagram = function() {
-  // Açık olan diğer uygulamaları kapat
-  document.querySelectorAll(".app-window").forEach(app => {
-    app.classList.remove("open");
-    app.classList.remove("active");
-  });
-
-  // Instagram'ı aç
-  const instagram = document.getElementById("instagramApp");
-
-  if (instagram) {
-    instagram.classList.add("open");
-
-    // Ana akışı ve hikâyeleri yükle
-    renderIgFeed();
-    renderIgStories();
-  } else {
-    console.error("Instagram uygulaması bulunamadı!");
-  }
+    
+window.openInstagram = function() {  
+  document.querySelectorAll(".app-window").forEach(app => {  
+    app.classList.remove("open");  
+    app.classList.remove("active");  
+  });  
+  
+  const instagram = document.getElementById("instagramApp");  
+  
+  if (instagram) {  
+    instagram.classList.add("open");  
+    renderIgFeed();  
+    renderIgStories();  
+    renderIgDmList();
+  } else {  
+    console.error("Instagram uygulaması bulunamadı!");  
+  }  
 };
 
 window.closeLetterboxd = function() {
@@ -5593,46 +5590,6 @@ const igUsers = {
       "https://lilacrez.github.io/indir.jpg",
       "https://lilacrez.github.io/indir%20(25).jpg"
     ]
-  }, // <-- DÜZELTME 1: Burası virgüle çevrildi
-  syluvia: {
-    username: "syluvia",
-    name: "jungkook",
-    avatar: "jungkokselca.jpg",
-    postsCount: "18",
-    followers: "102",
-    following: "98",
-    bio: "",
-    isOwn: false,
-    stories: [],
-    grid: [
-      "https://lilacrez.github.io/fotoyirmialti.jpg",
-      "https://lilacrez.github.io/fotodort.jpg",
-      "https://lilacrez.github.io/fotoonuc.jpg"
-    ]
-  },
-  rinue: {
-    username: "rinue",
-    name: "rin",
-    avatar: "rin.jpg",
-    postsCount: "0",
-    followers: "0",
-    following: "0",
-    bio: "",
-    isOwn: false,
-    stories: [],
-    grid: []
-  },
-  amygdalagi: {
-    username: "amygdalagi",
-    name: "amygdala",
-    avatar: "hoseok.jpg",
-    postsCount: "0",
-    followers: "0",
-    following: "0",
-    bio: "",
-    isOwn: false,
-    stories: [],
-    grid: []
   }
 };
 const igPosts = [
@@ -5644,7 +5601,7 @@ const igPosts = [
     liked: false,
     caption: "☺️",
     comments: [
-      { user: "thv", text: "yakıyosun kardesim benim saclar yeni mi", time: "22 sa", reply: { user: "rinturn", text: "@thv üç aydır böyle taehyung", time: "21 sa" } }
+      { user: "icarus", text: "yakıyosun kardesim benim saclar yeni mi", time: "22 sa", reply: { user: "rinturn", text: "@icarus üç aydır böyle taehyung", time: "21 sa" } }
     ]
   },
   {
@@ -5655,7 +5612,7 @@ const igPosts = [
     liked: true,
     caption: "breakdown a little",
     comments: [
-      { user: "thv", text: "balerin", time: "2 sa" }
+      { user: "icarus", text: "balerin", time: "2 sa" }
     ]
   },
   {
@@ -5884,7 +5841,7 @@ window.openIgComments = function(postId) {
   `;
 
   post.comments.forEach(c => {
-    const cu = igUsers[c.user] || igUsers.thv;
+    const cu = igUsers[c.user] || igUsers.icarus;
     let replyHtml = "";
     if (c.reply) {
       const ru = igUsers[c.reply.user] || igUsers.rinturn;
@@ -5924,7 +5881,7 @@ window.addIgComment = function() {
   const txt = inp.value.trim();
   if (!txt || !currentIgPostId) return;
   const post = igPosts.find(x => x.id === currentIgPostId);
-  post.comments.push({ user: "thv", text: txt, time: "Şimdi" });
+  post.comments.push({ user: "icarus", text: txt, time: "Şimdi" });
   inp.value = "";
   openIgComments(currentIgPostId);
   renderIgFeed();
@@ -6023,13 +5980,18 @@ window.sendIgDm = function() {
   openIgDmChat(currentIgDmUser);
 };
 
-window.switchIgTab = function(viewId, btnEl) {
-  document.querySelectorAll(".ig-view").forEach(v => v.classList.remove("active"));
-  document.getElementById(viewId).classList.add("active");
-  if (btnEl) {
-    document.querySelectorAll(".ig-nav-btn").forEach(b => b.classList.remove("active"));
-    btnEl.classList.add("active");
+window.switchIgTab = function(viewId, btnEl) {  
+  document.querySelectorAll(".ig-view").forEach(v => v.classList.remove("active"));  
+  document.getElementById(viewId).classList.add("active");  
+  
+  if (viewId === 'igDmView') {
+    renderIgDmList();
   }
+
+  if (btnEl) {  
+    document.querySelectorAll(".ig-nav-btn").forEach(b => b.classList.remove("active"));  
+    btnEl.classList.add("active");  
+  }  
 };
 
 let currentStoryUserKeys = Object.keys(igUsers);
@@ -6497,7 +6459,7 @@ window.calcCalculate = function() {
   }
   updateCalcDisplay();
 };
-    // MAPS (HARİTA) İŞLEMLERİ
+    
 let mapScale = 1;
 let mapTranslateX = 0;
 let mapTranslateY = 0;
