@@ -15,6 +15,9 @@
       font-family: 'Roboto', sans-serif;
       user-select: none;
     }
+    .hidden {
+  display: none !important;
+}
 
     p, h1, h2, h3, h4, h5, h6 { margin: 0; }
     a { color: #666; text-decoration: none; }
@@ -3986,6 +3989,71 @@
     </div>
 
 </div>
+            <!-- TAKVİM UYGULAMASI -->
+  <div class="app-window hidden" id="calendarApp" style="background: #000; color: #fff; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, sans-serif; position: absolute; inset: 0; z-index: 250;">
+    
+    <!-- Üst Bar (iOS Tarzı Şeffaf Butonlar) -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+      <div style="background: rgba(255, 255, 255, 0.1); padding: 4px 12px; border-radius: 20px; font-size: 16px; font-weight: 500; display: flex; align-items: center; gap: 6px;">
+        <span>2026</span>
+        <span style="font-size: 10px; opacity: 0.6;">▼</span>
+      </div>
+
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <div style="background: rgba(255, 255, 255, 0.1); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line></svg>
+        </div>
+        <div style="background: rgba(255, 255, 255, 0.1); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </div>
+        <div onclick="closeCalendarApp()" style="background: rgba(255, 255, 255, 0.1); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- March Ayı -->
+    <div style="font-size: 22px; font-weight: bold; margin-bottom: 15px;">March</div>
+    <div style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; color: #8e8e93; font-size: 14px; margin-bottom: 10px;">
+      <div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div><div>S</div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; gap: 8px; margin-bottom: 30px; font-size: 16px;">
+      <div></div><div></div><div></div>
+      <!-- 26 Mart Perşembe (İşaretli) -->
+      <div style="background: rgba(255,255,255,0.15); border-radius: 6px; padding: 4px 0; display: flex; flex-direction: column; align-items: center;">
+        <span style="font-size: 9px; color: rgba(255,255,255,0.6); text-transform: uppercase;">Thursday</span>
+        <span>26</span>
+      </div>
+      <div>27</div><div>28</div><div>29</div>
+      <div>30</div><div>31</div>
+    </div>
+
+    <!-- Apr Ayı -->
+    <div style="font-size: 22px; font-weight: bold; margin-bottom: 15px;">Apr</div>
+    <div style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; gap: 8px; font-size: 16px; align-items: center;">
+      <div></div><div>1</div><div>2</div>
+      <!-- 2 Nisan Perşembe -->
+      <div style="background: rgba(255,255,255,0.15); border-radius: 6px; padding: 4px 0; display: flex; flex-direction: column; align-items: center;">
+        <span style="font-size: 9px; color: rgba(255,255,255,0.6); text-transform: uppercase;">Thursday</span>
+        <span>2</span>
+      </div>
+      <div>3</div><div>4</div><div>5</div>
+      <div>6</div><div>7</div><div>8</div>
+      <!-- 9 Nisan Perşembe -->
+      <div style="background: rgba(255,255,255,0.15); border-radius: 6px; padding: 4px 0; display: flex; flex-direction: column; align-items: center;">
+        <span style="font-size: 9px; color: rgba(255,255,255,0.6); text-transform: uppercase;">Thursday</span>
+        <span>9</span>
+      </div>
+      <div>10</div><div>11</div><div>12</div>
+      <div>13</div><div>14</div><div>15</div>
+      <!-- 16 Nisan Perşembe -->
+      <div style="background: rgba(255,255,255,0.15); border-radius: 6px; padding: 4px 0; display: flex; flex-direction: column; align-items: center;">
+        <span style="font-size: 9px; color: rgba(255,255,255,0.6); text-transform: uppercase;">Thursday</span>
+        <span>16</span>
+      </div>
+      <div>17</div><div>18</div><div>19</div>
+    </div>
+  </div>
               <!-- Ana Ekrana Dönüş Çubuğu (Home Bar) -->
 <div class="home-bar-container" id="homeBar">
     <div class="home-bar"></div>
@@ -4010,7 +4078,7 @@
   <div class="icono" style="background-image: url(telefon.jpg);"></div>
 </div>
                   
-  <div class="app">
+  <div class="app" onclick="openCalendarApp()">
     <div class="icono" style="background-image: url(takvim.jpg);"></div>
   </div>
 
@@ -6478,6 +6546,29 @@ function closeFilesApp() {
 // Aphrodite fotoğrafına tıklandığında çalışacak fonksiyon
 function openAphroditeImage() {
     alert("Aphrodite fotoğrafı açılıyor...");
+}
+    // Takvimi Aç
+function openCalendarApp() {
+    document.querySelectorAll(".app-window").forEach(app => {
+        app.classList.remove("open");
+        app.classList.remove("active");
+    });
+    const cal = document.getElementById("calendarApp");
+    if (cal) {
+        cal.classList.remove("hidden");
+        cal.style.display = "flex";
+        cal.classList.add("open");
+    }
+}
+
+// Takvimi Kapat
+function closeCalendarApp() {
+    const cal = document.getElementById("calendarApp");
+    if (cal) {
+        cal.classList.add("hidden");
+        cal.style.display = "none";
+        cal.classList.remove("open");
+    }
 }
     
   </script>
