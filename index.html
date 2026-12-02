@@ -3965,61 +3965,8 @@ console.log("appScreen visibility:", getComputedStyle(document.querySelector(".a
       clearPin();
       document.getElementById("customLockScreen").classList.remove("passcode-mode");
     };
-    
-const homeBarEl = document.getElementById("homeBar");
 
-if (homeBarEl) {
-  let appStartY = 0;
-  let appCurrentY = 0;
-  let isDraggingApp = false;
-  let activeAppWindow = null;
-
-  homeBarEl.addEventListener("pointerdown", function(e) {
-    
-    activeAppWindow = document.querySelector(".app-window.open");
-    if (!activeAppWindow) return;
-
-    isDraggingApp = true;
-    appStartY = e.clientY;
-    appCurrentY = 0;
-    activeAppWindow.style.transition = "none";
-    homeBarEl.setPointerCapture(e.pointerId);
-  });
-
-  homeBarEl.addEventListener("pointermove", function(e) {
-    if (!isDraggingApp || !activeAppWindow) return;
-    const diff = e.clientY - appStartY;
-
-    
-    if (diff < 0) {
-      appCurrentY = diff;
-      activeAppWindow.style.transform = `translateY(${appCurrentY}px)`;
-    }
-  });
-
-  function finishAppSwipe() {
-    if (!isDraggingApp || !activeAppWindow) return;
-    isDraggingApp = false;
-    
-    
-    activeAppWindow.style.transition = "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease";
-
-    
-    if (appCurrentY < -40) {
-      goHome();
-      activeAppWindow.style.transform = "";
-    } else {
-      
-      activeAppWindow.style.transform = "translateY(0)";
-    }
-    activeAppWindow = null;
-  }
-
-  homeBarEl.addEventListener("pointerup", finishAppSwipe);
-  homeBarEl.addEventListener("pointercancel", finishAppSwipe);
-}
-
-    // SAAT VE TARİH
+   
     function updateClock() {
       const now = new Date();
       const timeString = now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", hour12: false });
