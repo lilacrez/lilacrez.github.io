@@ -28,14 +28,15 @@
   overflow: hidden;
   transform: translateY(100%);
   visibility: hidden;
-  /* Kapanırken ve açılırken yağ gibi kayması için yumuşak cubic-bezier: */
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-  will-change: transform;
+  /* Arka planın pürüzsüz şeffaflaşması için transition */
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, border-radius 0.3s ease;
+  will-change: transform, opacity;
 }
 
 .app-window.open {
   transform: translateY(0);
   visibility: visible;
+  opacity: 1; /* Açıkken tam net */
 }
 
     p, h1, h2, h3, h4, h5, h6 { margin: 0; }
@@ -3423,9 +3424,9 @@
     </div>
   </div>
 
-  <!-- Dikey Kaydırılabilir Video Akışı -->
+  
   <div class="tk-feed" id="tkFeed">
-    <!-- Videolar JavaScript ile buraya otomatik yüklenecek -->
+    
   </div>
 
   <!-- Alt Navigasyon Çubuğu (Sadece Home Aktif) -->
@@ -4521,7 +4522,7 @@ if (homeBarEl) {
       
       const progress = Math.min(1, Math.abs(appCurrentY) / 220);
       
-      // Parmağı takip ederken hem hafifçe küçült (1 -> 0.85) hem de silikleştir (1 -> 0.15)
+      
       const scaleVal = 1 - (progress * 0.15);
       const opacityVal = 1 - (progress * 0.85);
 
@@ -4538,10 +4539,10 @@ if (homeBarEl) {
     const targetApp = activeAppWindow;
     activeAppWindow = null;
 
-    // Yumuşak iOS yaylanma animasyonu
+    
     targetApp.style.transition = "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, border-radius 0.3s ease";
 
-    // 45 pikselden fazla yukarı çekildiyse tamamen silikleşerek yukarı uçsun
+    
     if (appCurrentY < -45) {
       targetApp.style.transform = "translateY(-120px) scale(0.75)";
       targetApp.style.opacity = "0";
@@ -4963,11 +4964,7 @@ function endPhoneCall() {
 
   renderPhoneHistory();
 }
-    // ==========================================
-// LETTERBOXD UYGULAMASI JAVASCRIPT KISMI
-// ==========================================
 
-// Film veritabanı
 const lbFilmsData = {
   // ic4rus profili - Favorites (4 film)
   'ic-fav-1': { title: 'Requiem for a Dream', year: '2000', stars: '★★★★☆', date: 'Watched on 12 Oct 2027', comment: 'bilmiyorum. belki de belirli kimyasalları üreten her şeye bağımlı olduğumuzu ve kontrol, mutluluk ve amaç yanılsamalarımızın ne kadar kırılgan olduğunu vurgulayan nihilist bir manifestodur', poster: 'requiemletterboxd.jpg' },
