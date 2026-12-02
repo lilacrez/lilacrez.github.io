@@ -2886,6 +2886,27 @@
     font-size: 12px;
     color: #8e8e93;
 }
+    .phone-call-button-svg {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(52, 199, 89, 0.15); /* Hafif şeffaf yeşil arka plan */
+  color: #34c759; /* iOS yeşili */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.phone-call-button-svg:active {
+  opacity: 0.6;
+}
+.phone-call-button-svg svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
     .files-app {
   position: absolute;
   inset: 0;
@@ -4812,7 +4833,7 @@ const phoneHistory = [
 ];
 
 
-// SON ARAMALARI EKRANA YERLEŞTİR
+
 
 function renderPhoneHistory() {
   const list = document.getElementById("phoneRecentList");
@@ -4857,10 +4878,16 @@ function renderPhoneHistory() {
     date.className = "phone-call-date";
     date.textContent = call.date;
 
+    // Emojİ yerine iOS tarzı şeffaf arka planlı SVG telefon butonu
     const button = document.createElement("button");
-    button.className = "phone-call-button";
+    button.className = "phone-call-button-svg";
     button.type = "button";
-    button.textContent = "☎";
+    button.innerHTML = `
+      <svg viewBox="0 0 24 24">
+        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+      </svg>
+    `;
+    
     button.addEventListener("click", function() {
       callPhone(person.name);
     });
@@ -4871,7 +4898,7 @@ function renderPhoneHistory() {
     item.appendChild(button);
 
     item.addEventListener("click", function(event) {
-      if (event.target !== button) {
+      if (event.target !== button && !button.contains(event.target)) {
         callPhone(person.name);
       }
     });
