@@ -2886,6 +2886,27 @@
     font-size: 12px;
     color: #8e8e93;
 }
+    .files-app {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #f2f2f7;
+  color: #000;
+  z-index: 250;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease, border-radius 0.3s ease;
+  overflow: hidden;
+}
+
+.files-app.open {
+  transform: translateY(0);
+  visibility: visible;
+  opacity: 1;
+}
   </style>
   
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -3734,7 +3755,7 @@
 
 </div>
 <!-- FILES UYGULAMASI -->
-<div class="files-app app-window" id="filesApp" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #f2f2f7; color: #000; z-index: 250; display: flex; flex-direction: column; transform: translateY(100%); visibility: hidden; transition: transform 0.35s ease, visibility 0.35s;">
+<div class="files-app app-window" id="filesApp">
   
   <!-- Üst Başlık -->
   <div style="padding: 45px 16px 12px; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.5px solid #c6c6c8; background: #fff;">
@@ -5803,24 +5824,25 @@ if (viewport) {
   window.open(playlistUrl, "_blank");
 };
 // Files uygulamasını açar
-function openFilesApp() {
-    const modal = document.getElementById("filesApp");
-    if (modal) {
-        modal.style.transform = "translateY(0)";
-        modal.style.visibility = "visible";
-    }
-}
+window.openFilesApp = function() {
+  document.querySelectorAll(".app-window").forEach(app => {
+    app.classList.remove("open");
+    app.classList.remove("active");
+  });
 
-// Files uygulamasını kapatıp ana ekrana döner
-function closeFilesApp() {
-    const modal = document.getElementById("filesApp");
-    if (modal) {
-        modal.style.transform = "translateY(100%)";
-        modal.style.visibility = "hidden";
-    }
-}
+  const modal = document.getElementById("filesApp");
+  if (modal) {
+    modal.classList.add("open");
+  }
+};
 
-
+// Files uygulamasını kapatır
+window.closeFilesApp = function() {
+  const modal = document.getElementById("filesApp");
+  if (modal) {
+    modal.classList.remove("open");
+  }
+};
 function openAphroditeImage() {
     const viewer = document.getElementById("aphroditeViewer");
     if (viewer) {
