@@ -4488,28 +4488,83 @@ function goHome() {
   }
 }
 
-// ALT ÇİZGİYİ YUKARI KAYDIRMA
 
-const homeBar = document.getElementById('homeBar');
 
-if (homeBar) {
-  let startY = 0;
 
-  homeBar.addEventListener('pointerdown', function(e) {
-    startY = e.clientY;
-    homeBar.setPointerCapture(e.pointerId);
+const homeBarEl = document.getElementById("homeBar");
+
+if (homeBarEl) {
+  let appStartY = 0;
+  let appCurrentY = 0;
+  let isDraggingApp = false;
+  let activeAppWindow = null;
+
+  homeBarEl.addEventListener("pointerdown", function(e) {
+    
+    activeAppWindow = document.querySelector(".app-window.open");
+    if (!activeAppWindow) return;
+
+    isDraggingApp = true;
+    appStartY = e.clientY;
+    appCurrentY = 0;
+    activeAppWindow.style.transition = "none";
+    homeBarEl.setPointerCapture(e.pointerId);
   });
 
-  homeBar.addEventListener('pointerup', function(e) {
-    const distance = startY - e.clientY;
+  homeBarEl.addEventListener("pointermove", function(e) {
+    if (!isDraggingApp || !activeAppWindow) return;
+    const diff = e.clientY - appStartY;
 
-    if (distance > 40) {
-      goHome();
+    
+    if (diff < 0) {
+      appCurrentY = diff;
+      
+      const progress = Math.min(1, Math.abs(appCurrentY) / 220);
+      
+      // Parmağı takip ederken hem hafifçe küçült (1 -> 0.85) hem de silikleştir (1 -> 0.15)
+      const scaleVal = 1 - (progress * 0.15);
+      const opacityVal = 1 - (progress * 0.85);
+
+      activeAppWindow.style.transform = `translateY(${appCurrentY * 0.8}px) scale(${scaleVal})`;
+      activeAppWindow.style.opacity = opacityVal;
+      activeAppWindow.style.borderRadius = `${32 + (progress * 15)}px`;
     }
   });
+
+  function finishAppSwipe() {
+    if (!isDraggingApp || !activeAppWindow) return;
+    isDraggingApp = false;
+
+    const targetApp = activeAppWindow;
+    activeAppWindow = null;
+
+    // Yumuşak iOS yaylanma animasyonu
+    targetApp.style.transition = "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, border-radius 0.3s ease";
+
+    // 45 pikselden fazla yukarı çekildiyse tamamen silikleşerek yukarı uçsun
+    if (appCurrentY < -45) {
+      targetApp.style.transform = "translateY(-120px) scale(0.75)";
+      targetApp.style.opacity = "0";
+
+      
+      setTimeout(() => {
+        goHome();
+        targetApp.style.transition = "none";
+        targetApp.style.transform = "";
+        targetApp.style.opacity = "";
+        targetApp.style.borderRadius = "";
+      }, 300);
+    } else {
+      
+      targetApp.style.transform = "translateY(0) scale(1)";
+      targetApp.style.opacity = "1";
+      targetApp.style.borderRadius = "32px";
+    }
+  }
+
+  homeBarEl.addEventListener("pointerup", finishAppSwipe);
+  homeBarEl.addEventListener("pointercancel", finishAppSwipe);
 }
-    
-// FOTOĞRAF LİNKLERİ
 
 const photoLinks = `
 https://lilacrez.github.io/indir%20(24).jpg
